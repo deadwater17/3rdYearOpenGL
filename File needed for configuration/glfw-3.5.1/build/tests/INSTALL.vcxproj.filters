@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\glfw-3.5.1\build\CMakeFiles\b1105b69c53c0900ce52ce598f44beea\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2C459238-DA2A-3236-BC5C-2E5C57DBB59F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
