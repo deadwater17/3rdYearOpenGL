@@ -1,0 +1,143 @@
+#include <iostream>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+
+#include "shader.h"
+#include "VBO.h"
+#include "VAO.h"
+#include "EBO.h"
+
+/*
+const GLchar* fragmentShaderSrc =
+"uniform sampler2D u_Texture;       " \
+"varying vec2 v_TexCoord;           " \
+"uniform vec3 u_ViewPos;            " \
+"uniform mat4 u_View;               " \
+"                                   " \
+"vec3 lightPos = vec3(10,10,10);    " \
+"vec3 diffuseColor = vec3(1,1,1);   " \
+"vec3 specularColor = vec3 (1,1,1); " \
+"                                   " \
+"varying vec3 v_Normal;             " \
+"varying vec3 v_FragPos;            " \
+"								    " \
+"void main()                        " \
+"{                                  " \
+"vec3 N = normalize(v_Normal);      " \
+"vec3 lightDir = normalize(lightPos - v_FragPos);   " \
+"float diff = max(dot(N, lightDir), 0.0);           " \
+"vec3 diffuse = diffuseColor * diff;                " \
+"                                                   " \
+"vec3 viewDir = normalize(u_ViewPos - v_FragPos);   " \
+"vec3 reflectDir = reflect(-lightDir,N);            " \
+"float spec = pow (max(dot(viewDir, reflectDir), 0.0),32);" \
+"vec3 specular = spec * specularColor;              " \
+"                                                   " \
+"vec4 viewPos = inverse(u_View) * vec4 (0,0,0,1);   " \
+""\
+"vec4 tex = texture2D (u_Texture, v_TexCoord);      " \
+"vec3 lighting = diffuse + specular;                " \
+"gl_FragColor = vec4(lighting,1)* tex;              " \
+"}									";
+
+const GLchar* vertexShaderSrc =
+"attribute vec3 a_Position;             " \
+"attribute vec2 a_TexCoord;             " \
+"attribute vec3 a_Normal;               " \
+"uniform mat4 u_Projection;             " \
+"uniform mat4 u_Model;                  " \
+"                                       " \
+"varying vec3 v_FragPos;                " \
+"varying vec3 v_Normal;                 " \
+"varying vec2 v_TexCoord;               " \
+"void main()                            " \
+"{                                      " \
+" gl_Position = u_Projection * u_Model * vec4(a_Position, 1.0); " \
+"v_TexCoord = a_TexCoord;               " \
+"                                       " \
+"v_Normal = mat3(u_Model) * a_Normal;   " \
+"v_FragPos = vec3(u_Model * vec4(a_Position, 1.0));" \
+"}                                      ";
+*/
+
+// Vertices coordinates
+GLfloat vertices[] =
+{
+	-0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f,	// Lower left corner
+	0.5f, -0.5f * float(sqrt(3)) / 3, 0.0f,		// Lower right corner
+	0.0f, 0.5f * float(sqrt(3)) * 2 / 3, 0.0f,	// Upper corner
+	-0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f,		// Inner left
+	0.5f / 2, 0.5f * float(sqrt(3)) / 6, 0.0f,	// Inner right
+	0.0f, -0.5f * float(sqrt(3)) / 3, 0.0f		// Inner down
+};
+
+GLuint indices[] =
+{
+	0,3,5,	// lower left
+	3,2,4,	// lower right
+	5,4,1	// upper triangle
+};
+
+int main()
+{
+	glfwInit();
+
+	// Tells GLFW what version of OpenGL should be used (3.3)
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+	// creation of glfw window
+	GLFWwindow* window = glfwCreateWindow(800, 800, "OpenGL", NULL, NULL);
+	if (window == NULL)
+	{
+		std::cout << "Failed to create GLFW window" << std::endl;
+		glfwTerminate();
+		return -1;
+	}
+	glfwMakeContextCurrent(window);
+
+	gladLoadGL();
+	glViewport(0,0,800,800);
+
+	Shader shaderProgram("default.vert", "default.frag");
+
+	VAO VAO1;
+	VAO1.Bind();
+
+	VBO VBO1(vertices, sizeof(vertices));
+	EBO EBO1(indices, sizeof(indices));
+
+	VAO1.LinkVBO(VBO1, 0);
+
+	VAO1.Unbind();
+	VBO1.Unbind();
+	EBO1.Unbind();
+
+
+	// while loop keeps the window open until the user closes it
+	while(!glfwWindowShouldClose(window))
+	{
+		glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
+		glClear(GL_COLOR_BUFFER_BIT);
+		// Setting shader program for OpenGL to sue
+		shaderProgram.Activate();
+		// Bind VAO 
+		VAO1.Bind();
+		// Draws
+		glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, 0);
+
+		glfwSwapBuffers(window);
+
+		glfwPollEvents();
+	}
+	
+	VAO1.Delete();
+	VBO1.Delete();
+	EBO1.Delete();
+	shaderProgram.~Shader();
+
+	glfwDestroyWindow(window);
+	glfwTerminate();
+	return 0;
+}
