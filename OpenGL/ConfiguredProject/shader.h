@@ -24,7 +24,7 @@ public:
 	//GLuint FragmentShader();
 
 private:
-	GLuint programId;
+	void compileError(unsigned int shader, const char* type);
 };
 
 #endif

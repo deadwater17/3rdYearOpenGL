@@ -112,6 +112,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\KHR;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\GLFW;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\glad;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -138,6 +139,7 @@
     <ClCompile Include="glad.c" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="shader.cpp" />
+    <ClCompile Include="stb.cpp" />
     <ClCompile Include="VAO.cpp" />
     <ClCompile Include="VBO.cpp" />
   </ItemGroup>
