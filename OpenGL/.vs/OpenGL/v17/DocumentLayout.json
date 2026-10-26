@@ -5,6 +5,21 @@
     {
       "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\stb.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\stb.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -24,9 +39,59 @@
               "RelativeDocumentMoniker": "ConfiguredProject\\main.cpp",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp",
               "RelativeToolTip": "ConfiguredProject\\main.cpp",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAAAHIAAAAPAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAFEAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-24T12:47:51.02Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "stb.cpp",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\stb.cpp",
+              "RelativeDocumentMoniker": "ConfiguredProject\\stb.cpp",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\stb.cpp",
+              "RelativeToolTip": "ConfiguredProject\\stb.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-26T14:53:32.681Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Microsoft.CppBuild.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Microsoft\\VC\\v170\\Microsoft.CppBuild.targets",
+              "ViewState": "AgIAAAACAAAAAAAAAAAAwBoCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-10-26T14:50:58.648Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "default.frag",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
+              "RelativeDocumentMoniker": "ConfiguredProject\\default.frag",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
+              "RelativeToolTip": "ConfiguredProject\\default.frag",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-25T15:15:52.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "default.vert",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert",
+              "RelativeDocumentMoniker": "ConfiguredProject\\default.vert",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert",
+              "RelativeToolTip": "ConfiguredProject\\default.vert",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-25T15:15:51.772Z",
               "EditorCaption": ""
             }
           ]
