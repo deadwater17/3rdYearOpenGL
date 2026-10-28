@@ -75,5 +75,8 @@
     <Image Include="bunny.png">
       <Filter>Resource Files\Textures</Filter>
     </Image>
+    <Image Include="brick.png">
+      <Filter>Resource Files\Textures</Filter>
+    </Image>
   </ItemGroup>
 </Project>
