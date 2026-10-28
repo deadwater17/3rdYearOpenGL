@@ -4,6 +4,7 @@
 #include <stb_image.h>
 
 #include "shader.h"
+#include "texture.h"
 #include "VBO.h"
 #include "VAO.h"
 #include "EBO.h"
@@ -62,7 +63,7 @@ const GLchar* vertexShaderSrc =
 */
 
 
-
+// Vertices and Indices for triple triangle
 // Vertices coordinates
 GLfloat vertices[] =
 {
@@ -80,6 +81,22 @@ GLuint indices[] =
 	3,2,4,	// lower right
 	5,4,1	// upper triangle
 };
+
+// Vertices and Indices for 2D Textures
+GLfloat vertices1[] =
+{
+	-0.5f, -0.5f, 0.0f,		1.0f, 0.0f, 0.0f,	0.0f, 0.0f,		// 0
+	-0.5f, 0.5f, 0.0f,		0.0f, 1.0f, 0.0f,	0.0f, 1.0f,		// 1
+	0.5f, 0.5f, 0.0f,		0.0f, 0.0f, 1.0f,	1.0f, 1.0f,		// 2
+	0.5f, -0.5f, 0.0f,		1.0f, 1.0f, 1.0f,	1.0f, 0.0f		// 3
+};
+
+GLuint indices1[] =
+{
+	0,2,1,	// Upper triangle
+	0,3,2	// Lower Triangle
+};
+
 
 int main()
 {
@@ -108,17 +125,22 @@ int main()
 	VAO VAO1;
 	VAO1.Bind();
 
-	VBO VBO1(vertices, sizeof(vertices));
-	EBO EBO1(indices, sizeof(indices));
+	VBO VBO1(vertices1, sizeof(vertices1));
+	EBO EBO1(indices1, sizeof(indices1));
 
-	VAO1.LinkAttrib(VBO1, 0, 3, GL_FLOAT, 6*sizeof(float), (void*)0);
-	VAO1.LinkAttrib(VBO1, 1, 3, GL_FLOAT, 6 * sizeof(float), (void*)(3*sizeof(float)));
+	VAO1.LinkAttrib(VBO1, 0, 3, GL_FLOAT, 8 * sizeof(float), (void*)0);
+	VAO1.LinkAttrib(VBO1, 1, 3, GL_FLOAT, 8 * sizeof(float), (void*)(3* sizeof(float)));
+	VAO1.LinkAttrib(VBO1, 2, 2, GL_FLOAT, 8 * sizeof(float), (void*)(6 * sizeof(float)));
 
 	VAO1.Unbind();
 	VBO1.Unbind();
 	EBO1.Unbind();
 
 	GLuint uniID = glGetUniformLocation(shaderProgram.id, "scale");
+
+	// Texture
+	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/bunny.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
+	bunny.texUnit(shaderProgram, "tex0", 0);
 
 	// while loop keeps the window open until the user closes it
 	while(!glfwWindowShouldClose(window))
@@ -129,10 +151,12 @@ int main()
 		shaderProgram.Activate();
 		// FLOAT changes the size of the triangle
 		glUniform1f(uniID, 0.5f);
+		bunny.Bind();
+
 		// Bind VAO 
 		VAO1.Bind();
 		// Draws
-		glDrawElements(GL_TRIANGLES, 9, GL_UNSIGNED_INT, 0);
+		glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
 		glfwSwapBuffers(window);
 
@@ -142,6 +166,7 @@ int main()
 	VAO1.Delete();
 	VBO1.Delete();
 	EBO1.Delete();
+	bunny.Delete();
 	shaderProgram.~Shader();
 
 	glfwDestroyWindow(window);
