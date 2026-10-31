@@ -165,7 +165,7 @@ int main()
 	GLuint uniID = glGetUniformLocation(shaderProgram.id, "scale");
 
 	// Texture
-	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/bunny.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
+	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/brick.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
 	bunny.texUnit(shaderProgram, "tex0", 0);
 
 	float rotation = 0.0f;
@@ -213,7 +213,7 @@ int main()
 		// Bind VAO
 		VAO1.Bind();
 		// Draws
-		glDrawElements(GL_TRIANGLES, sizeof(indices) / sizeof(int), GL_UNSIGNED_INT, 0);
+        glDrawElements(GL_TRIANGLES, sizeof(indices2) / sizeof(indices2[0]), GL_UNSIGNED_INT, 0);
 
 		glfwSwapBuffers(window);
 
