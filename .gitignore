@@ -1,0 +1,15 @@
+# Visual Studio temporary files
+.vs/
+*.ipch
+
+# Build files
+Debug/
+Release/
+x64/
+x86/
+
+# Visual Studio generated files
+*.suo
+*.user
+*.VC.db
+*.VC.VC.opendb
