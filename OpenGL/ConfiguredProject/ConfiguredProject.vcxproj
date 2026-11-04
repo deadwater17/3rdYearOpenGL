@@ -162,6 +162,8 @@
   <ItemGroup>
     <Image Include="brick.png" />
     <Image Include="bunny.png" />
+    <Image Include="planks.png" />
+    <Image Include="planksSpec.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

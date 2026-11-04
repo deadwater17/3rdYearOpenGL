@@ -11,7 +11,8 @@ class Texture
 public:
 	GLuint id;
 	GLenum type;
-	Texture(const std::string& _path, GLenum texType, GLenum slot, GLenum format, GLenum pixelType);
+	GLuint unit;
+	Texture(const std::string& _path, GLenum texType, GLuint slot, GLenum format, GLenum pixelType);
 
 	void texUnit(Shader& shader, const char* uniform, GLuint unit);
 	void Bind();

@@ -140,6 +140,21 @@ GLuint indices2[] =
 	13, 15, 14 // Facing side
 };
 
+// Vertices and Indices for Specular Maps
+GLfloat vertices3[] =
+{
+	-1.0f, 0.0f,  1.0f,		0.0f, 0.0f, 0.0f,		0.0f, 0.0f,		0.0f, 1.0f, 0.0f,
+	-1.0f, 0.0f, -1.0f,		0.0f, 0.0f, 0.0f,		0.0f, 1.0f,		0.0f, 1.0f, 0.0f,
+	 1.0f, 0.0f, -1.0f,		0.0f, 0.0f, 0.0f,		1.0f, 1.0f,		0.0f, 1.0f, 0.0f,
+	 1.0f, 0.0f,  1.0f,		0.0f, 0.0f, 0.0f,		1.0f, 0.0f,		0.0f, 1.0f, 0.0f
+};
+
+GLuint indices3[] =
+{
+	0, 1, 2,
+	0, 2, 3
+};
+
 GLfloat lightVertices[] =
 {
 	-0.1f,	-0.1f,	0.1f,
@@ -195,8 +210,8 @@ int main()
 	VAO VAO1;
 	VAO1.Bind();
 
-	VBO VBO1(vertices2, sizeof(vertices2));
-	EBO EBO1(indices2, sizeof(indices2));
+	VBO VBO1(vertices3, sizeof(vertices3));
+	EBO EBO1(indices3, sizeof(indices3));
 
 	VAO1.LinkAttrib(VBO1, 0, 3, GL_FLOAT, 11 * sizeof(float), (void*)0);
 	VAO1.LinkAttrib(VBO1, 1, 3, GL_FLOAT, 11 * sizeof(float), (void*)(3* sizeof(float)));
@@ -223,7 +238,7 @@ int main()
 	lightEBO.Unbind();
 
 	// Sets the light color
-	glm::vec4 lightColor = glm::vec4(1.0f, 0.0f, 0.0f, 1.0f);
+	glm::vec4 lightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.0f);
 
 	glm::vec3 lightPos = glm::vec3(0.5f, 0.5f, 0.5f);
 	glm::mat4 lightModel = glm::mat4(1.0f);
@@ -245,7 +260,7 @@ int main()
 	GLuint uniID = glGetUniformLocation(shaderProgram.id, "scale");
 
 	// Texture
-	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/brick.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
+	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planks.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
 	bunny.texUnit(shaderProgram, "tex0", 0);
 
 	glEnable(GL_DEPTH_TEST);
@@ -279,7 +294,8 @@ int main()
 		// Bind VAO
 		VAO1.Bind();
 		// Draws
-        glDrawElements(GL_TRIANGLES, sizeof(indices2) / sizeof(indices2[0]), GL_UNSIGNED_INT, 0);
+        glDrawElements(GL_TRIANGLES, sizeof(indices3) / sizeof(indices3
+			[0]), GL_UNSIGNED_INT, 0);
 
 		lightShader.Activate();
 		camera.Matrix(lightShader, "camMatrix");
