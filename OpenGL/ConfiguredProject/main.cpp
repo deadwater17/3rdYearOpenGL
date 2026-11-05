@@ -269,7 +269,7 @@ int main()
 
 	glEnable(GL_DEPTH_TEST);
 
-	Camera camera(width, height, glm::vec3(0.0f, 0.0f, 2.0f));
+	Camera camera(width, height, glm::vec3(-3.0f, 2.0f, -3.0f));
 
 	// while loop keeps the window open until the user closes it
 	while (!glfwWindowShouldClose(window))
@@ -283,14 +283,15 @@ int main()
 
 		// Handles camera inputs
 		camera.Inputs(window);
-		// Updates and exports the camera matrix to the Vertex Shader
 		camera.updateMatrix(45.0f, 0.1f, 100.0f);
+
+		std::cout << camera.Position.x << " " << camera.Position.y << " " << camera.Position.z << std::endl;
 
 		shaderProgram.Activate();
 		glUniform3f(glGetUniformLocation(shaderProgram.id, "camPos"), camera.Position.x, camera.Position.y, camera.Position.z);
 		camera.Matrix(shaderProgram, "camMatrix");
 
-		// FLOAT changes the size of the triangle#
+		// FLOAT changes the size of the triangle
 		// Don't think I need
 		//glUniform1f(uniID, 0.5f);
 		ImgTexture.Bind();

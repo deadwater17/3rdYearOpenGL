@@ -3,16 +3,24 @@
   "WorkspaceRootPath": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\light.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\light.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.vert||{8B382828-6202-11D1-8870-0000F87579D2}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,17 +30,17 @@
       "DocumentGroups": [
         {
           "DockedHeight": 215,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "main.cpp",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp",
               "RelativeDocumentMoniker": "ConfiguredProject\\main.cpp",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp",
               "RelativeToolTip": "ConfiguredProject\\main.cpp",
-              "ViewState": "AgIAAPcAAAAAAAAAAAAqwAkBAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAiwPAAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-24T12:47:51.02Z",
               "IsPinned": true,
@@ -40,7 +48,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
+              "Title": "light.frag",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.frag",
+              "RelativeDocumentMoniker": "ConfiguredProject\\light.frag",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.frag",
+              "RelativeToolTip": "ConfiguredProject\\light.frag",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-05T19:55:23.809Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "light.vert",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.vert",
+              "RelativeDocumentMoniker": "ConfiguredProject\\light.vert",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\light.vert",
+              "RelativeToolTip": "ConfiguredProject\\light.vert",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-05T19:55:22.994Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "default.vert",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.vert",
               "RelativeDocumentMoniker": "ConfiguredProject\\default.vert",
@@ -48,18 +80,17 @@
               "RelativeToolTip": "ConfiguredProject\\default.vert",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-02T13:52:14.972Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-02T13:52:14.972Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "default.frag",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
               "RelativeDocumentMoniker": "ConfiguredProject\\default.frag",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
               "RelativeToolTip": "ConfiguredProject\\default.frag",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-11-02T13:52:13.459Z",
               "EditorCaption": ""
