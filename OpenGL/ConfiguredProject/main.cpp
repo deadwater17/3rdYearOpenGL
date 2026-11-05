@@ -260,8 +260,12 @@ int main()
 	GLuint uniID = glGetUniformLocation(shaderProgram.id, "scale");
 
 	// Texture
-	Texture bunny(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planks.png"), GL_TEXTURE_2D, GL_TEXTURE0, GL_RGBA, GL_UNSIGNED_BYTE);
-	bunny.texUnit(shaderProgram, "tex0", 0);
+	Texture ImgTexture(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planks.png"), GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE);
+	ImgTexture.texUnit(shaderProgram, "tex0", 0);
+
+	Texture ImgSpecular("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planksSpec.png", GL_TEXTURE_2D, 1, GL_RED, GL_UNSIGNED_BYTE);
+	ImgSpecular.texUnit(shaderProgram, "tex1", 1);
+
 
 	glEnable(GL_DEPTH_TEST);
 
@@ -289,7 +293,8 @@ int main()
 		// FLOAT changes the size of the triangle#
 		// Don't think I need
 		//glUniform1f(uniID, 0.5f);
-		bunny.Bind();
+		ImgTexture.Bind();
+		ImgSpecular.Bind();
 
 		// Bind VAO
 		VAO1.Bind();
@@ -310,7 +315,8 @@ int main()
 	VAO1.Delete();
 	VBO1.Delete();
 	EBO1.Delete();
-	bunny.Delete();
+	ImgTexture.Delete();
+	//ImgSpecular.Delete();
 	shaderProgram.~Shader();
 
 	glfwDestroyWindow(window);
