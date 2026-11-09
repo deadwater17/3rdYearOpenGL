@@ -13,6 +13,8 @@
 #include "EBO.h"
 #include "camera.h"
 
+#include "Mesh.h"
+
 /*
 const GLchar* fragmentShaderSrc =
 "uniform sampler2D u_Texture;       " \
@@ -68,7 +70,7 @@ const GLchar* vertexShaderSrc =
 
 
 const unsigned int width = 800;
-const unsigned int height = 900;
+const unsigned int height = 800;
 
 // Vertices and Indices for triple triangle
 // Vertices coordinates
@@ -141,12 +143,13 @@ GLuint indices2[] =
 };
 
 // Vertices and Indices for Specular Maps
-GLfloat vertices3[] =
-{
-	-1.0f, 0.0f,  1.0f,		0.0f, 0.0f, 0.0f,		0.0f, 0.0f,		0.0f, 1.0f, 0.0f,
-	-1.0f, 0.0f, -1.0f,		0.0f, 0.0f, 0.0f,		0.0f, 1.0f,		0.0f, 1.0f, 0.0f,
-	 1.0f, 0.0f, -1.0f,		0.0f, 0.0f, 0.0f,		1.0f, 1.0f,		0.0f, 1.0f, 0.0f,
-	 1.0f, 0.0f,  1.0f,		0.0f, 0.0f, 0.0f,		1.0f, 0.0f,		0.0f, 1.0f, 0.0f
+Vertex vertices3[] =
+{//				COORDINATES				/            COLORS          /           NORMALS         /			TEXTURE COORDINATES   
+	Vertex{glm::vec3(-1.0f, 0.0f,  1.0f),	glm::vec3(0.0f, 1.0f, 0.0f),	glm::vec3(1.0f, 1.0f, 1.0f),	glm::vec2(0.0f, 0.0f)},
+	Vertex{glm::vec3(-1.0f, 0.0f, -1.0f),	glm::vec3(0.0f, 1.0f, 0.0f),	glm::vec3(1.0f, 1.0f, 1.0f),	glm::vec2(0.0f, 1.0f)},
+	Vertex{glm::vec3(1.0f, 0.0f, -1.0f),	glm::vec3(0.0f, 1.0f, 0.0f),	glm::vec3(1.0f, 1.0f, 1.0f),	glm::vec2(1.0f, 1.0f)},
+	Vertex{glm::vec3(1.0f, 0.0f,  1.0f),	glm::vec3(0.0f, 1.0f, 0.0f),	glm::vec3(1.0f, 1.0f, 1.0f),	glm::vec2(1.0f, 0.0f)}
+
 };
 
 GLuint indices3[] =
@@ -155,16 +158,16 @@ GLuint indices3[] =
 	0, 2, 3
 };
 
-GLfloat lightVertices[] =
-{
-	-0.1f,	-0.1f,	0.1f,
-	-0.1f,	-0.1f,	-0.1f,
-	0.1f,	-0.1f,	-0.1f,
-	0.1f,	-0.1f,	-0.1f,
-	-0.1f,	0.1f,	0.1f,
-	-0.1f,	0.1f,	-0.1f,
-	0.1f,	0.1f,	-0.1f,
-	0.1f,	0.1f,	0.1f
+Vertex lightVertices[] =
+{ //     COORDINATES    
+	Vertex{glm::vec3(-0.1f, -0.1f,  0.1f)},
+	Vertex{glm::vec3(-0.1f, -0.1f, -0.1f)},
+	Vertex{glm::vec3(0.1f, -0.1f, -0.1f)},
+	Vertex{glm::vec3(0.1f, -0.1f,  0.1f)},
+	Vertex{glm::vec3(-0.1f,  0.1f,  0.1f)},
+	Vertex{glm::vec3(-0.1f,  0.1f, -0.1f)},
+	Vertex{glm::vec3(0.1f,  0.1f, -0.1f)},
+	Vertex{glm::vec3(0.1f,  0.1f,  0.1f)}
 };
 
 GLuint lightIndices[] =
@@ -205,41 +208,31 @@ int main()
 	gladLoadGL();
 	glViewport(0,0, width, height);
 
-	Shader shaderProgram("default.vert", "default.frag");
+	std::string path = "D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/";
 
-	VAO VAO1;
-	VAO1.Bind();
-
-	VBO VBO1(vertices3, sizeof(vertices3));
-	EBO EBO1(indices3, sizeof(indices3));
-
-	VAO1.LinkAttrib(VBO1, 0, 3, GL_FLOAT, 11 * sizeof(float), (void*)0);
-	VAO1.LinkAttrib(VBO1, 1, 3, GL_FLOAT, 11 * sizeof(float), (void*)(3* sizeof(float)));
-	VAO1.LinkAttrib(VBO1, 2, 2, GL_FLOAT, 11 * sizeof(float), (void*)(6 * sizeof(float)));
-	VAO1.LinkAttrib(VBO1, 3, 3, GL_FLOAT, 11 * sizeof(float), (void*)(8 * sizeof(float)));
-
-	VAO1.Unbind();
-	VBO1.Unbind();
-	EBO1.Unbind();
+	Texture textures[]
+	{
+		// Texture
+		Texture((path + "planks.png").c_str(), "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE),
+		Texture ((path + "planksSpec.png").c_str(), "specular", 1, GL_RED, GL_UNSIGNED_BYTE)
+	};
+	
+	Shader shaderProgram("default.vert", "default.frag");	
+	std::vector <Vertex> verts(vertices3, vertices3 + sizeof(vertices3) / sizeof(Vertex));
+	std::vector <GLuint> ind(indices3, indices3 + sizeof(indices3) / sizeof(GLuint));
+	std::vector <Texture> tex(textures, textures + sizeof(textures) / sizeof(Texture));
+	Mesh floor(verts, ind, tex);
 
 	// Light Shaders
 	Shader lightShader("light.vert", "light.frag");
+	std::vector <Vertex> lightVerts(lightVertices, lightVertices + sizeof(lightVertices) / sizeof(Vertex));
+	std::vector <GLuint> lightInd(lightIndices, lightIndices + sizeof(lightIndices) / sizeof(GLuint));
+	// Create light mesh
+	Mesh light(lightVerts, lightInd, tex);
 
-	VAO lightVAO;
-	lightVAO.Bind();
-
-	VBO lightVBO(lightVertices, sizeof(lightVertices));
-	EBO lightEBO(lightIndices, sizeof(lightIndices));
-
-	lightVAO.LinkAttrib(lightVBO, 0, 3, GL_FLOAT, 3 * sizeof(float), (void*)0);
-
-	lightVAO.Unbind();
-	lightVBO.Unbind();
-	lightEBO.Unbind();
 
 	// Sets the light color
 	glm::vec4 lightColor = glm::vec4(1.0f, 1.0f, 1.0f, 1.0f);
-
 	glm::vec3 lightPos = glm::vec3(0.5f, 0.5f, 0.5f);
 	glm::mat4 lightModel = glm::mat4(1.0f);
 	lightModel = glm::translate(lightModel, lightPos);
@@ -259,12 +252,7 @@ int main()
 	// IDK if this is needed
 	GLuint uniID = glGetUniformLocation(shaderProgram.id, "scale");
 
-	// Texture
-	Texture ImgTexture(("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planks.png"), GL_TEXTURE_2D, 0, GL_RGBA, GL_UNSIGNED_BYTE);
-	ImgTexture.texUnit(shaderProgram, "tex0", 0);
 
-	Texture ImgSpecular("D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/planksSpec.png", GL_TEXTURE_2D, 1, GL_RED, GL_UNSIGNED_BYTE);
-	ImgSpecular.texUnit(shaderProgram, "tex1", 1);
 
 
 	glEnable(GL_DEPTH_TEST);
@@ -285,40 +273,22 @@ int main()
 		camera.Inputs(window);
 		camera.updateMatrix(45.0f, 0.1f, 100.0f);
 
-		std::cout << camera.Position.x << " " << camera.Position.y << " " << camera.Position.z << std::endl;
+		//std::cout << camera.Position.x << " " << camera.Position.y << " " << camera.Position.z << std::endl;
 
 		shaderProgram.Activate();
 		glUniform3f(glGetUniformLocation(shaderProgram.id, "camPos"), camera.Position.x, camera.Position.y, camera.Position.z);
 		camera.Matrix(shaderProgram, "camMatrix");
 
-		// FLOAT changes the size of the triangle
-		// Don't think I need
-		//glUniform1f(uniID, 0.5f);
-		ImgTexture.Bind();
-		ImgSpecular.Bind();
-
-		// Bind VAO
-		VAO1.Bind();
-		// Draws
-        glDrawElements(GL_TRIANGLES, sizeof(indices3) / sizeof(indices3
-			[0]), GL_UNSIGNED_INT, 0);
-
-		lightShader.Activate();
-		camera.Matrix(lightShader, "camMatrix");
-		lightVAO.Bind();
-		glDrawElements(GL_TRIANGLES, sizeof(lightIndices) / sizeof(int), GL_UNSIGNED_INT, 0);
+		floor.Draw(shaderProgram, camera);
+		light.Draw(lightShader, camera);
 
 		glfwSwapBuffers(window);
 
 		glfwPollEvents();
 	}
 	
-	VAO1.Delete();
-	VBO1.Delete();
-	EBO1.Delete();
-	ImgTexture.Delete();
-	//ImgSpecular.Delete();
 	shaderProgram.~Shader();
+	lightShader.~Shader();
 
 	glfwDestroyWindow(window);
 	glfwTerminate();
