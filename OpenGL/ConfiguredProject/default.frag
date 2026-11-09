@@ -24,8 +24,8 @@ vec4 pointLight()
 {
 	vec3 lightVec = lightPos - crntPos;
 	float dist = length(lightVec);
-	float a = 0.06;
-	float b = 0.01;
+	float a = 3.0;
+	float b = 0.7;
 	float inten = 1.0f / (a * dist * dist + b * dist + 1.0f);
 
 	float ambient = 0.20f;
@@ -45,12 +45,6 @@ vec4 pointLight()
 
 vec4 direcLight()
 {
-	vec3 lightVec = lightPos - crntPos;
-	float dist = length(lightVec);
-	float a = 0.06;
-	float b = 0.01;
-	float inten = 1.0f / (a * dist * dist + b * dist + 1.0f);
-
 	float ambient = 0.20f;
 
 	vec3 normal = normalize(Normal);
