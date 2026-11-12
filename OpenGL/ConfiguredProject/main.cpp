@@ -216,15 +216,11 @@ int main()
 	gladLoadGL();
 	glViewport(0, 0, width, height);
 
-	std::string parentDir = (fs::current_path().fs::path::parent_path()).string();
-	std::string texPath = "D:/Users/tjjju/OneDrive - Bournemouth University/3rd Year/Graphics and Computational Programming/OpenGL/OpenGL/ConfiguredProject/";
-
-
 	// Texture data
 	Texture textures[]
 	{
-		Texture((parentDir + texPath + "planks.png").c_str(), "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE),
-		Texture((parentDir + texPath + "planksSpec.png").c_str(), "specular", 1, GL_RED, GL_UNSIGNED_BYTE)
+		Texture("planks.png", "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE),
+		Texture("planksSpec.png", "specular", 1, GL_RED, GL_UNSIGNED_BYTE)
 	};
 
 

@@ -17,7 +17,7 @@ Texture::Texture(const char* _path, const char* texType, GLuint slot, GLenum for
 	// Assigns the texture to a Texture Unit
 	glActiveTexture(GL_TEXTURE0 + slot);
 	unit = slot;
-	glBindTexture(GL_TEXTURE0, id);
+	glBindTexture(GL_TEXTURE_2D, id);
 
 	// Configures the type of algorithm that is used to make the image smaller or bigger
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR);
