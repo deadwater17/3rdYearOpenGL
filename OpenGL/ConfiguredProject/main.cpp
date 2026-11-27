@@ -268,7 +268,7 @@ int main()
 	glEnable(GL_DEPTH_TEST);
 
 	// Creates camera object
-	Camera camera(width, height, glm::vec3(0.0f, 0.0f, 2.0f));
+	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
 
 	// Main while loop
 	while (!glfwWindowShouldClose(window))
@@ -287,6 +287,12 @@ int main()
 		floor.Draw(shaderProgram, camera);
 		light.Draw(lightShader, camera);
 
+		// Debug Code
+		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
+		{
+			std::cout << "Camera: " << camera.Position.x << ", " << camera.Position.y << ", " << camera.Position.z << std::endl;
+			std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
+		}
 
 		glfwSwapBuffers(window);
 		glfwPollEvents();
