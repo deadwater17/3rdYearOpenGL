@@ -298,9 +298,8 @@ int main()
 		glfwPollEvents();
 	}
 
-
-	shaderProgram.~Shader();
-	lightShader.~Shader();
+	//shaderProgram.~Shader();
+	//lightShader.~Shader();
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

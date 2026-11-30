@@ -11,6 +11,7 @@ class Texture
 public:
 	GLuint id;
 	const char* type;
+
 	GLuint unit;
 	Texture(const char* _path, const char* texType, GLuint slot, GLenum format, GLenum pixelType);
 

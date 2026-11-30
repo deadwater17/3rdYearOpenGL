@@ -119,22 +119,23 @@ void Shader::compileError(unsigned int shader, const char* type)
 	GLint hasCompiled;
 	char infoLog[1024];
 
-	if (type != "PROGRAM")
+	//if (type != "PROGRAM")
+	if (strcmp(type, "Program") != 0)
 	{
 		glGetShaderiv(shader, GL_COMPILE_STATUS, &hasCompiled);
 		if (hasCompiled == GL_FALSE)
 		{
 			glGetShaderInfoLog(shader, 1024, NULL, infoLog);
-			std::cout << "Shader Compile Error: " << type << "\n" << std::endl;
+			std::cout << "Shader Compile Error: " << type << "\n" << infoLog << std::endl;
 		}
 	}
 	else
 	{
-		glGetProgramiv(shader, GL_COMPILE_STATUS, &hasCompiled);
+		glGetProgramiv(shader, GL_LINK_STATUS, &hasCompiled);
 		if (hasCompiled == GL_FALSE)
 		{
 			glGetProgramInfoLog(shader, 1024, NULL, infoLog);
-			std::cout << "Shader Linking Error: " << type << "\n" << std::endl;
+			std::cout << "Shader Linking Error: " << type << "\n" << infoLog << std::endl;
 		}
 	}
 }
