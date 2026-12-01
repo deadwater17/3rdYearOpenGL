@@ -1,23 +1,27 @@
-#ifndef TEXTURE_H
-#define TEXTURE_H
+#pragma once
+#include <glad/glad.h>
 
-#include <glad.h>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <exception>
+
 #include <stb_image.h>
 
-#include "shader.h"
-
-class Texture
+struct Texture
 {
-public:
-	GLuint id;
-	const char* type;
+    Texture(const std::string& _path, const std::string& _type);
+    ~Texture();
 
-	GLuint unit;
-	Texture(const char* _path, const char* texType, GLuint slot, GLenum format, GLenum pixelType);
+    void bind() const;
+    GLuint getID();
 
-	void texUnit(Shader& shader, const char* uniform, GLuint unit);
-	void Bind();
-	void Unbind();
-	void Delete();
+    std::string type;
+
+private:
+    std::vector<unsigned char> m_data;
+    mutable GLuint m_id;
+    int m_width;
+    int m_height;
+    mutable bool m_dirty;
 };
-#endif

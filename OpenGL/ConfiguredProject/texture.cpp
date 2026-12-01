@@ -1,60 +1,76 @@
-#include "texture.h"
+#include "Texture.h"
 
-Texture::Texture(const char* _path, const char* texType, GLuint slot, GLenum format, GLenum pixelType)
+Texture::Texture(const std::string& _path, const std::string& _type)
+    : type(_type)
+    , m_id(0)
+    , m_width(0)
+    , m_height(0)
+    , m_dirty(false)
 {
-	// Assigns the type of the texture ot the texture object
-	type = texType;
+    unsigned char* data = stbi_load(
+        _path.c_str(),
+        &m_width,
+        &m_height,
+        NULL,
+        4
+    );
 
-	int widthImg, heightImg, numColCh;
-	// Flips the image so it appears right side up
-	stbi_set_flip_vertically_on_load(true);
-	unsigned char* bytes = stbi_load(_path, &widthImg, &heightImg, &numColCh, 0);
+    if (!data)
+    {
+        throw std::runtime_error("Failed to load texture: " + _path);
+    }
 
-	glGenTextures(1, &id);
-	glActiveTexture(GL_TEXTURE0 + slot);
-	unit = slot;
-	glBindTexture(GL_TEXTURE_2D, id);
+    m_data.assign(data, data + (m_width * m_height * 4));
 
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    stbi_image_free(data);
 
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-	// Extra lines in case you choose to use GL_CLAMP_TO_BORDER
-	// float flatColor[] = {1.0f, 1.0f, 1.0f, 1.0f};
-	// glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, flatColor);
-
-	// Assigns the image to the OpenGL Texture object
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, widthImg, heightImg, 0, format, pixelType, bytes);
-	// Generates MipMaps
-	glGenerateMipmap(GL_TEXTURE_2D);
-
-	stbi_image_free(bytes);
-
-	// Unbinds the OpenGL Texture object so that it can't accidentally be modified
-	glBindTexture(GL_TEXTURE_2D, 0);
+    m_dirty = true;
 }
 
-void Texture::texUnit(Shader& shader, const char* uniform, GLuint unit)
+Texture::~Texture()
 {
-	GLuint texUni = glGetUniformLocation(shader.id, uniform);
-	shader.Activate();
-	glUniform1i(texUni, unit);
+    if (m_id)
+    {
+        glDeleteTextures(1, &m_id);
+    }
 }
 
-void Texture::Bind()
+GLuint Texture::getID()
 {
-	glActiveTexture(GL_TEXTURE0 + unit);
-	glBindTexture(GL_TEXTURE_2D, id);
+    bind();
+    return m_id;
 }
 
-void Texture::Unbind()
+void Texture::bind() const
 {
-	glBindTexture(GL_TEXTURE_2D, 0);
-}
+    if (!m_id)
+    {
+        glGenTextures(1, &m_id);
 
-void Texture::Delete()
-{
-	glDeleteTextures(1, &id);
+        if (!m_id)
+        {
+            throw std::runtime_error("Failed to generate texture");
+        }
+    }
+
+    glBindTexture(GL_TEXTURE_2D, m_id);
+
+    if (m_dirty)
+    {
+        glTexImage2D(
+            GL_TEXTURE_2D,
+            0,
+            GL_RGBA,
+            m_width,
+            m_height,
+            0,
+            GL_RGBA,
+            GL_UNSIGNED_BYTE,
+            m_data.data()
+        );
+
+        glGenerateMipmap(GL_TEXTURE_2D);
+
+        m_dirty = false;
+    }
 }

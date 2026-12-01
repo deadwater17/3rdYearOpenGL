@@ -3,9 +3,9 @@
   EBO.cpp
   main.cpp
   Mesh.cpp
-D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\Mesh.cpp(56,43): warning C4267: 'argument': conversion from 'size_t' to 'GLsizei', possible loss of data
   shader.cpp
   stb.cpp
+  table.cpp
   texture.cpp
   VAO.cpp
 D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\VAO.cpp(11,63): warning C4244: 'argument': conversion from 'GLsizeiptr' to 'GLsizei', possible loss of data

@@ -2,6 +2,7 @@
 #define MESH_CLASS_H
 
 #include <string>
+#include <vector>
 
 #include "VAO.h"
 #include "EBO.h"
@@ -11,14 +12,18 @@
 class Mesh
 {
 public:
-	std::vector <Vertex> vertices;
-	std::vector <GLuint> indices;
-	std::vector <Texture> textures;
+    std::vector<Vertex> vertices;
+    std::vector<GLuint> indices;
+    std::vector<Texture> textures;
 
-	VAO VAO;
+    VAO VAO;
 
-	Mesh(std::vector <Vertex>& vertices, std::vector <GLuint>& indices, std::vector <Texture>& texture);
+    Mesh(
+        std::vector<Vertex>& vertices,
+        std::vector<GLuint>& indices,
+        std::vector<Texture>& textures
+    );
 
-	void Draw(Shader& shader, Camera& camera);
+    void Draw(Shader& shader, Camera& camera);
 };
 #endif
