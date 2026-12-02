@@ -12,6 +12,7 @@
 #include "VAO.h"
 #include "EBO.h"
 #include "camera.h"
+#include "table.h"
 
 #include "Mesh.h"
 
@@ -260,9 +261,7 @@ int main()
 	glUniform4f(glGetUniformLocation(shaderProgram.id, "lightColor"), lightColor.x, lightColor.y, lightColor.z, lightColor.w);
 	glUniform3f(glGetUniformLocation(shaderProgram.id, "lightPos"), lightPos.x, lightPos.y, lightPos.z);
 
-
-
-
+	Table table("models/table.obj", "models/Texture/WoodSeemles.jpg", "models/Texture/WoodSeemles.jpg");
 
 	// Enables the Depth Buffer
 	glEnable(GL_DEPTH_TEST);

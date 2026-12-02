@@ -5,8 +5,9 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include <cstdlib>
 
-#include "Shader.h"
+#include "shader.h"
 
 struct Model
 {
@@ -78,9 +79,51 @@ inline Model::Model(const std::string& _path)
         throw std::runtime_error("Failed to open model [" + _path + "]");
     }
 
-    while (!file.eof())
+    // OBJ indices are 1-based; negative ones count back from the end of the list.
+    // Returns -1 for an empty field (e.g. the middle of "5//9"); throws for a genuinely bad index.
+    auto resolve = [&](const std::string& s, size_t count) -> long
+        {
+            if (s.empty()) return -1;
+            long i = atol(s.c_str());
+            i = (i < 0) ? (long)count + i : i - 1;
+            if (i < 0 || i >= (long)count)
+            {
+                throw std::runtime_error("OBJ face index out of range (" + s + ") in [" + _path + "]");
+            }
+            return i;
+        };
+
+    // Reads one "v", "v/vt", "v//vn" or "v/vt/vn" token into a vertex.
+    auto parseVertex = [&](const std::string& token, Vertex& v)
+        {
+            std::vector<std::string> sub;
+            split_string(token, '/', sub);
+
+            long p = sub.size() >= 1 ? resolve(sub[0], positions.size()) : -1;
+            long t = sub.size() >= 2 ? resolve(sub[1], tcs.size()) : -1;
+            long n = sub.size() >= 3 ? resolve(sub[2], normals.size()) : -1;
+
+            if (p >= 0) v.position = positions[p];
+            v.texcoord = (t >= 0) ? tcs[t] : glm::vec2(0.0f);
+            v.normal = (n >= 0) ? normals[n] : glm::vec3(0.0f);
+        };
+
+    // If the file has no normals, use the triangle's face normal so lighting still works.
+    auto fillMissingNormals = [](Face& tri)
+        {
+            glm::vec3 n = glm::cross(tri.b.position - tri.a.position, tri.c.position - tri.a.position);
+            float len = glm::length(n);
+            if (len > 0.0f) n = n / len;
+
+            Vertex* verts[3] = { &tri.a, &tri.b, &tri.c };
+            for (Vertex* v : verts)
+            {
+                if (glm::dot(v->normal, v->normal) == 0.0f) v->normal = n;
+            }
+        };
+
+    while (std::getline(file, currentline))
     {
-        std::getline(file, currentline);
         if (currentline.length() < 1) continue;
 
         std::vector<std::string> tokens;
@@ -113,25 +156,18 @@ inline Model::Model(const std::string& _path)
         else if (tokens.at(0) == "f" && tokens.size() >= 4)
         {
             Face f;
-            std::vector<std::string> sub;
-            split_string(tokens.at(1), '/', sub);
-            if (sub.size() >= 1) f.a.position = positions.at(atoi(sub.at(0).c_str()) - 1);
-            if (sub.size() >= 2) f.a.texcoord = tcs.at(atoi(sub.at(1).c_str()) - 1);
-            if (sub.size() >= 3) f.a.normal = normals.at(atoi(sub.at(2).c_str()) - 1);
+            parseVertex(tokens.at(1), f.a);
 
             for (size_t ti = 2; ti + 1 < tokens.size(); ti++)
             {
-                split_string(tokens.at(ti), '/', sub);
-                if (sub.size() >= 1) f.b.position = positions.at(atoi(sub.at(0).c_str()) - 1);
-                if (sub.size() >= 2) f.b.texcoord = tcs.at(atoi(sub.at(1).c_str()) - 1);
-                if (sub.size() >= 3) f.b.normal = normals.at(atoi(sub.at(2).c_str()) - 1);
+                parseVertex(tokens.at(ti), f.b);
+                parseVertex(tokens.at(ti + 1), f.c);
 
-                split_string(tokens.at(ti + 1), '/', sub);
-                if (sub.size() >= 1) f.c.position = positions.at(atoi(sub.at(0).c_str()) - 1);
-                if (sub.size() >= 2) f.c.texcoord = tcs.at(atoi(sub.at(1).c_str()) - 1);
-                if (sub.size() >= 3) f.c.normal = normals.at(atoi(sub.at(2).c_str()) - 1);
+                // work on a copy so a generated normal never leaks into the next triangle of the fan
+                Face tri = f;
+                fillMissingNormals(tri);
 
-                m_faces.push_back(f);
+                m_faces.push_back(tri);
                 m_dirty = true;
             }
         }
@@ -293,20 +329,19 @@ inline GLuint Model::vao_id()
         glBindVertexArray(m_vaoid);
         glBindBuffer(GL_ARRAY_BUFFER, m_vboid);
 
+        // Layout matches default.vert: 0 = position, 1 = normal, 3 = texture coordinates.
+        // Location 2 is the colour attribute, which OBJ models don't have, so it stays disabled.
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,
-            8 * sizeof(data.at(0)), (void*)0);
-
+            8 * sizeof(GLfloat), (void*)0);
         glEnableVertexAttribArray(0);
 
-        glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE,
-            8 * sizeof(data.at(0)), (void*)(3 * sizeof(GLfloat)));
-
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE,
+            8 * sizeof(GLfloat), (void*)(5 * sizeof(GLfloat)));
         glEnableVertexAttribArray(1);
 
-        glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE,
-            8 * sizeof(data.at(0)), (void*)(5 * sizeof(GLfloat)));
-
-        glEnableVertexAttribArray(2);
+        glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE,
+            8 * sizeof(GLfloat), (void*)(3 * sizeof(GLfloat)));
+        glEnableVertexAttribArray(3);
 
         glBindVertexArray(0);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
@@ -332,9 +367,8 @@ inline Model::Vertex::Vertex()
 
 inline void Model::draw(Shader& shader)
 {
-    shader.id;
-    // Set uniforms if Model knows them (e.g., model matrix, etc.)
-    glBindVertexArray(m_vaoid);
+    shader.Activate();
+    glBindVertexArray(vao_id());     // vao_id() creates and uploads the buffers on first use
     glDrawArrays(GL_TRIANGLES, 0, vertex_count());
     glBindVertexArray(0);
 }
