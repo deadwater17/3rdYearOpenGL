@@ -283,7 +283,14 @@ int main()
 		// Updates and exports the camera matrix to the Vertex Shader
 		camera.updateMatrix(45.0f, 0.1f, 100.0f);
 
+		shaderProgram.Activate();
+		glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
+		
+
 		floor.Draw(shaderProgram, camera);
+		
+		table.draw(shaderProgram, camera);
+
 		light.Draw(lightShader, camera);
 
 		// Debug Code

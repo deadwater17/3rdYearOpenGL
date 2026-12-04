@@ -18,7 +18,8 @@ static const std::string& requireFile(const std::string& path)
 Table::Table(const std::string& modelPath, const std::string& textureSpec, const std::string& textureDiff)
 	: m_position(0.0f, 0.0f, 0.0f),
 	m_rotation(0.0f),
-	m_scale(100.0f, 100.0f, 100.0f),
+	m_scale(1.0f),
+	m_fit(0.001f),
 	m_model(modelPath),
 	m_diffuse(textureSpec, "specular")
 {
@@ -30,10 +31,11 @@ Table::Table(const std::string& modelPath, const std::string& textureSpec, const
 	{
 		m_specular = std::make_shared<Texture>(textureSpec, "specular");
 	}
+	std::cout << "Table: " << m_position.x << ", " << m_position.y << ", " << m_position.z << std::endl;
+	std::cout << "Table size: " << m_scale.x << ", " << m_scale.y << ", " << m_scale.z << std::endl;
 
 	std::cout << "Table successfully constructed!" << std::endl;
 
-	std::cout << "Table: " << m_position.x << ", " << m_position.y << ", " << m_position.z << std::endl;
 };
 
 Table::~Table()
@@ -49,6 +51,7 @@ void Table::draw(Shader& shader, Camera& camera)
 	model = glm::rotate(model, glm::radians(m_rotation.x), glm::vec3(1, 0, 0));
 	model = glm::rotate(model, glm::radians(m_rotation.y), glm::vec3(0, 1, 0));
 	model = glm::rotate(model, glm::radians(m_rotation.z), glm::vec3(0, 0, 1));
+	model = glm::scale(model, m_scale * m_fit);
 	glUniformMatrix4fv(glGetUniformLocation(shader.id, "model"), 1, GL_FALSE, glm::value_ptr(model));
 
 	glUniform3f(glGetUniformLocation(shader.id, "camPos"),

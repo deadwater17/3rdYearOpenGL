@@ -1,3 +1,5 @@
+#pragma once
+
 #include "shader.h"
 #include "model.h"
 #include "texture.h"
@@ -21,6 +23,8 @@ private:
 	glm::vec3 m_scale;
 	Model m_model;
 	Texture m_diffuse;
+
+	float m_fit;
 
 	std::shared_ptr<Texture> m_specular;
 };
