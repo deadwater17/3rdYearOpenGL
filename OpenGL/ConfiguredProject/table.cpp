@@ -16,7 +16,7 @@ static const std::string& requireFile(const std::string& path)
 }
 
 Table::Table(const std::string& modelPath, const std::string& textureSpec, const std::string& textureDiff)
-	: m_position(0.0f, 0.1f, 0.0f),
+	: m_position(0.5f, 0.1f, 0.5f),
 	m_rotation(0.0f),
 	m_scale(2.0f),
 	m_fit(0.001f),
