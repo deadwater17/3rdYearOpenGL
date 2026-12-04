@@ -296,8 +296,8 @@ int main()
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
 		{
-			// std::cout << "Camera: " << camera.Position.x << ", " << camera.Position.y << ", " << camera.Position.z << std::endl;
-			// std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
+			std::cout << "Camera: " << camera.Position.x << ", " << camera.Position.y << ", " << camera.Position.z << std::endl;
+			std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
 		}
 
 		glfwSwapBuffers(window);

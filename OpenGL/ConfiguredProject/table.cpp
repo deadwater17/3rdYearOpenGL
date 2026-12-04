@@ -16,9 +16,9 @@ static const std::string& requireFile(const std::string& path)
 }
 
 Table::Table(const std::string& modelPath, const std::string& textureSpec, const std::string& textureDiff)
-	: m_position(0.0f, 0.0f, 0.0f),
+	: m_position(0.0f, 0.1f, 0.0f),
 	m_rotation(0.0f),
-	m_scale(1.0f),
+	m_scale(2.0f),
 	m_fit(0.001f),
 	m_model(modelPath),
 	m_diffuse(textureSpec, "specular")
@@ -31,10 +31,11 @@ Table::Table(const std::string& modelPath, const std::string& textureSpec, const
 	{
 		m_specular = std::make_shared<Texture>(textureSpec, "specular");
 	}
-	std::cout << "Table: " << m_position.x << ", " << m_position.y << ", " << m_position.z << std::endl;
-	std::cout << "Table size: " << m_scale.x << ", " << m_scale.y << ", " << m_scale.z << std::endl;
 
-	std::cout << "Table successfully constructed!" << std::endl;
+	// Debug Code
+	//std::cout << "Table: " << m_position.x << ", " << m_position.y << ", " << m_position.z << std::endl;
+	//std::cout << "Table size: " << m_scale.x << ", " << m_scale.y << ", " << m_scale.z << std::endl;
+	//std::cout << "Table successfully constructed!" << std::endl;
 
 };
 
