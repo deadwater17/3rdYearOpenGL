@@ -3,7 +3,6 @@
 
 #include <glad/glad.h>
 #include <glm/glm.hpp>
-#include <array>
 #include <string>
 
 #include "shader.h"
@@ -11,7 +10,7 @@
 class Skybox
 {
 public:
-	Skybox(const std::array<std::string, 6>& faces);
+	Skybox(const std::string& hdrPath);
 	~Skybox();
 
 	Skybox(const Skybox&) = delete;
@@ -19,13 +18,17 @@ public:
 
 	void Draw(const glm::mat4& view, const glm::mat4& projection);
 
-private:
-	GLuint LoadCubemap(const std::array<std::string, 6>& faces);
+	float exposure = 1.0f;
 
-	Shader Shader;
-	GLuint VAO;
-	GLuint VBO;
-	GLuint Cubemap;
+private:
+	GLuint LoadHDR(const std::string& path);
+	GLuint ConvertToCubemap(GLuint equirectTexture, int size);
+
+	// Lowercase names so they don't hide the Shader class
+	Shader shader;
+	GLuint vao;
+	GLuint vbo;
+	GLuint cubemap;
 };
 
 #endif

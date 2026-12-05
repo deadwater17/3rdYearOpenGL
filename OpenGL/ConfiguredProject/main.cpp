@@ -13,6 +13,7 @@
 #include "EBO.h"
 #include "camera.h"
 #include "table.h"
+#include "skybox.h"
 
 #include "Mesh.h"
 
@@ -268,6 +269,9 @@ int main()
 
 	// Creates camera object
 	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
+
+	// Add the skybox code here
+	Skybox skybox("street_skybox.hdr");
 
 	// Main while loop
 	while (!glfwWindowShouldClose(window))
