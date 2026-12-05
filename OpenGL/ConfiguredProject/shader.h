@@ -26,6 +26,7 @@ public:
 
 private:
 	void compileError(unsigned int shader, const char* type);
+	void ShaderBuild(const char* vs, const char* fs);
 };
 
 #endif

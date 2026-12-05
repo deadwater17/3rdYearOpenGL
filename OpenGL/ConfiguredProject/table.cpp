@@ -1,5 +1,6 @@
 #include "Table.h"
 
+// Checks if the file is good
 static bool fileCheck(const std::string& path)
 {
 	std::ifstream f(path, std::ios::binary);
