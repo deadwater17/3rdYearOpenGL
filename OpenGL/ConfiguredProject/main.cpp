@@ -221,8 +221,8 @@ int main()
 	// Texture data
 	Texture textures[]
 	{
-		Texture("planks.png", "diffuse"),
-		Texture("planksSpec.png", "specular")
+		Texture("resource/png/planks.png", "diffuse"),
+		Texture("resource/png/planksSpec.png", "specular")
 	};
 
 
@@ -262,7 +262,7 @@ int main()
 	glUniform4f(glGetUniformLocation(shaderProgram.id, "lightColor"), lightColor.x, lightColor.y, lightColor.z, lightColor.w);
 	glUniform3f(glGetUniformLocation(shaderProgram.id, "lightPos"), lightPos.x, lightPos.y, lightPos.z);
 
-	Table table("models/table.obj", "models/Texture/WoodSeemles.jpg", "models/Texture/WoodSeemles.jpg");
+	Table table("resource/models/table.obj", "resource/Texture/WoodSeemles.jpg", "resource/Texture/WoodSeemles.jpg");
 
 	// Enables the Depth Buffer
 	glEnable(GL_DEPTH_TEST);
@@ -271,7 +271,7 @@ int main()
 	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
 
 	// Add the skybox code here
-	Skybox skybox("street_skybox.hdr");
+	Skybox skybox("resource/hdr/sky.hdr");
 
 	// Main while loop
 	while (!glfwWindowShouldClose(window))
@@ -290,6 +290,7 @@ int main()
 		shaderProgram.Activate();
 		glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
 		
+		skybox.Draw(camera.view, camera.projection);
 
 		floor.Draw(shaderProgram, camera);
 		

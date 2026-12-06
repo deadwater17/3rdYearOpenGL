@@ -36,5 +36,8 @@ public:
 	void Matrix(Shader& shader, const char* uniform);
 
 	void Inputs(GLFWwindow* window);
+
+	glm::mat4 view;
+	glm::mat4 projection;
 };
 #endif

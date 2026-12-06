@@ -1,4 +1,4 @@
-#include "Table.h"
+#include "table.h"
 
 // Checks if the file is good
 static bool fileCheck(const std::string& path)

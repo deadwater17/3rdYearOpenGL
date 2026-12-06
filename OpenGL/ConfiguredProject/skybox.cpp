@@ -125,7 +125,7 @@ GLuint Skybox::ConvertToCubemap(GLuint equirectTexture, int size)
 	glDisable(GL_DEPTH_TEST);
 	glViewport(0, 0, size, size);
 
-	Shader converter("skybox.vert", "equirect_to_cube.frag");
+	Shader converter("skybox.vert", "hdr_to_cube.frag");
 	converter.Activate();
 
 	glUniform1i(glGetUniformLocation(converter.id, "equirectMap"), 0);
