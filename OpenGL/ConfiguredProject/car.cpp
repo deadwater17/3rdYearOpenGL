@@ -32,19 +32,10 @@ Car::Car(const std::string& modelPath, const std::string& textureSpec, const std
 	{
 		m_specular = std::make_shared<Texture>(textureSpec, "specular");
 	}
-
-	// Debug Code
-	//std::cout << "Table: " << m_position.x << ", " << m_position.y << ", " << m_position.z << std::endl;
-	//std::cout << "Table size: " << m_scale.x << ", " << m_scale.y << ", " << m_scale.z << std::endl;
-	//std::cout << "Table successfully constructed!" << std::endl;
-
 };
 
 Car::~Car()
-{
-}
-
-
+{}
 
 void Car::draw(Shader& shader, Camera& camera)
 {

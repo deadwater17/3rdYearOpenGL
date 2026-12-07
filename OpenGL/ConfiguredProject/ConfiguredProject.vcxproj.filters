@@ -89,6 +89,15 @@
     <None Include="street_skybox.hdr">
       <Filter>Resource Files\Textures</Filter>
     </None>
+    <None Include="Blinn_Phong.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="Cook_Torrance.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="Disney_Principled.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="shader.h">
@@ -122,6 +131,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="car.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="light.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

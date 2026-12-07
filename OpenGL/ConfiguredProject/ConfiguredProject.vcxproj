@@ -150,8 +150,11 @@
     <ClCompile Include="VBO.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Blinn_Phong.frag" />
+    <None Include="Cook_Torrance.frag" />
     <None Include="default.frag" />
     <None Include="default.vert" />
+    <None Include="Disney_Principled.frag" />
     <None Include="hdr_to_cube.frag" />
     <None Include="light.frag" />
     <None Include="light.vert" />
@@ -163,6 +166,7 @@
     <ClInclude Include="camera.h" />
     <ClInclude Include="car.h" />
     <ClInclude Include="EBO.h" />
+    <ClInclude Include="light.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="model.h" />
     <ClInclude Include="shader.h" />
