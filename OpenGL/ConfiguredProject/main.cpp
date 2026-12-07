@@ -22,60 +22,6 @@
 #include<experimental/filesystem>
 namespace fs = std::experimental::filesystem;
 
-/*
-const GLchar* fragmentShaderSrc =
-"uniform sampler2D u_Texture;       " \
-"varying vec2 v_TexCoord;           " \
-"uniform vec3 u_ViewPos;            " \
-"uniform mat4 u_View;               " \
-"                                   " \
-"vec3 lightPos = vec3(10,10,10);    " \
-"vec3 diffuseColor = vec3(1,1,1);   " \
-"vec3 specularColor = vec3 (1,1,1); " \
-"                                   " \
-"varying vec3 v_Normal;             " \
-"varying vec3 v_FragPos;            " \
-"								    " \
-"void main()                        " \
-"{                                  " \
-"vec3 N = normalize(v_Normal);      " \
-"vec3 lightDir = normalize(lightPos - v_FragPos);   " \
-"float diff = max(dot(N, lightDir), 0.0);           " \
-"vec3 diffuse = diffuseColor * diff;                " \
-"                                                   " \
-"vec3 viewDir = normalize(u_ViewPos - v_FragPos);   " \
-"vec3 reflectDir = reflect(-lightDir,N);            " \
-"float spec = pow (max(dot(viewDir, reflectDir), 0.0),32);" \
-"vec3 specular = spec * specularColor;              " \
-"                                                   " \
-"vec4 viewPos = inverse(u_View) * vec4 (0,0,0,1);   " \
-""\
-"vec4 tex = texture2D (u_Texture, v_TexCoord);      " \
-"vec3 lighting = diffuse + specular;                " \
-"gl_FragColor = vec4(lighting,1)* tex;              " \
-"}									";
-
-const GLchar* vertexShaderSrc =
-"attribute vec3 a_Position;             " \
-"attribute vec2 a_TexCoord;             " \
-"attribute vec3 a_Normal;               " \
-"uniform mat4 u_Projection;             " \
-"uniform mat4 u_Model;                  " \
-"                                       " \
-"varying vec3 v_FragPos;                " \
-"varying vec3 v_Normal;                 " \
-"varying vec2 v_TexCoord;               " \
-"void main()                            " \
-"{                                      " \
-" gl_Position = u_Projection * u_Model * vec4(a_Position, 1.0); " \
-"v_TexCoord = a_TexCoord;               " \
-"                                       " \
-"v_Normal = mat3(u_Model) * a_Normal;   " \
-"v_FragPos = vec3(u_Model * vec4(a_Position, 1.0));" \
-"}                                      ";
-*/
-
-
 const unsigned int width = 800;
 const unsigned int height = 800;
 
@@ -272,6 +218,9 @@ int main()
 
 	// Add the skybox code here
 	Skybox skybox("resource/hdr/sky.hdr");
+
+	std::cout << glGetString(GL_VERSION) << std::endl;
+	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
 
 	// Main while loop
 	while (!glfwWindowShouldClose(window))
