@@ -166,7 +166,6 @@
     <ClInclude Include="camera.h" />
     <ClInclude Include="car.h" />
     <ClInclude Include="EBO.h" />
-    <ClInclude Include="light.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="model.h" />
     <ClInclude Include="shader.h" />

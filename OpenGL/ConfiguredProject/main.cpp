@@ -147,8 +147,8 @@ int main()
 	// Initialize GLFW
 	glfwInit();
 
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
 	GLFWwindow* window = glfwCreateWindow(width, height, "window", NULL, NULL);
@@ -209,7 +209,7 @@ int main()
 	glUniform4f(glGetUniformLocation(shaderProgram.id, "lightColor"), lightColor.x, lightColor.y, lightColor.z, lightColor.w);
 	glUniform3f(glGetUniformLocation(shaderProgram.id, "lightPos"), lightPos.x, lightPos.y, lightPos.z);
 
-	Table table("resource/models/table.obj", "resource/Texture/WoodSeemles.jpg", "resource/Texture/WoodSeemles.jpg");
+	Table table("resource/models/table.obj", "resource/png/WoodSeemles.jpg", "resource/png/WoodSeemles.jpg");
 
 	// Enables the Depth Buffer
 	glEnable(GL_DEPTH_TEST);
@@ -219,8 +219,12 @@ int main()
 
 	Skybox skybox("resource/hdr/sky.hdr");
 
-	Car car("resource/models/r8.obj", "resource/Texture/WoodSeemles.jpg", "resource/Texture/WoodSeemles.jpg");
-
+	Car car("resource/models/r8.obj", 
+		"resource/mtl/r8.mtl", 
+		"resource/png/r8_Aluminum.jpg", 
+		"resource/png/r8_grille.jpg", 
+		"resource/png/r8_trim.jpg");
+	// Debug for Version
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
 

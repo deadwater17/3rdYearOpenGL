@@ -1,14 +1,5 @@
-#version 330 core
-// ============================================================================
-// Disney Principled BRDF (isotropic subset)
-//   Burley, B. (2012) "Physically-Based Shading at Disney", SIGGRAPH course notes
-//   Structure follows Disney's open-source BRDF Explorer reference shader
-//   (github.com/wdas/brdf, disney.brdf), ported to GLSL 3.30.
-//
-//   Parameters used: baseColor, metallic, roughness, subsurface, specular,
-//   specularTint, sheen, sheenTint, clearcoat, clearcoatGloss.
-//   Omitted: anisotropic (needs tangent vectors, which the OBJ loader doesn't provide).
-// ============================================================================
+#version 450 core
+
 out vec4 FragColor;
 
 in vec3 crntPos;

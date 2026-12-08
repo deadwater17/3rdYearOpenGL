@@ -3,20 +3,24 @@
   "WorkspaceRootPath": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\car.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\model.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\car.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\car.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\car.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\default.frag||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7088F61C-518B-4AFB-BA6F-22FA1DDF5D99}|ConfiguredProject\\ConfiguredProject.vcxproj|solutionrelative:ConfiguredProject\\model.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,13 +34,13 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "main.cpp",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp",
               "RelativeDocumentMoniker": "ConfiguredProject\\main.cpp",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\main.cpp",
               "RelativeToolTip": "ConfiguredProject\\main.cpp",
-              "ViewState": "AgIAAKUAAAAAAAAAAAAAALAAAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAAAN8AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-10-24T12:47:51.02Z",
               "IsPinned": true,
@@ -48,41 +52,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "model.h",
-              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h",
-              "RelativeDocumentMoniker": "ConfiguredProject\\model.h",
-              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h",
-              "RelativeToolTip": "ConfiguredProject\\model.h",
-              "ViewState": "AgIAADsAAAAAAAAAAAAEwE4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-08T11:04:47.986Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "car.h",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.h",
               "RelativeDocumentMoniker": "ConfiguredProject\\car.h",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.h",
               "RelativeToolTip": "ConfiguredProject\\car.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAiwA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-06T19:24:45.836Z",
+              "WhenOpened": "2026-12-08T12:58:36.057Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "car.cpp",
               "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.cpp",
               "RelativeDocumentMoniker": "ConfiguredProject\\car.cpp",
               "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\car.cpp",
               "RelativeToolTip": "ConfiguredProject\\car.cpp",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAcwBMAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-06T19:24:24.113Z",
+              "WhenOpened": "2026-12-08T12:40:40.829Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "model.h",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h",
+              "RelativeDocumentMoniker": "ConfiguredProject\\model.h",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\model.h",
+              "RelativeToolTip": "ConfiguredProject\\model.h",
+              "ViewState": "AgIAAOYBAAAAAAAAAAAiwBACAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-08T12:53:30.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "default.frag",
+              "DocumentMoniker": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
+              "RelativeDocumentMoniker": "ConfiguredProject\\default.frag",
+              "ToolTip": "D:\\Users\\tjjju\\OneDrive - Bournemouth University\\3rd Year\\Graphics and Computational Programming\\OpenGL\\OpenGL\\ConfiguredProject\\default.frag",
+              "RelativeToolTip": "ConfiguredProject\\default.frag",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-08T12:49:05.796Z",
               "EditorCaption": ""
             }
           ]

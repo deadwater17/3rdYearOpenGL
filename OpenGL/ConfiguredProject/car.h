@@ -1,5 +1,9 @@
 #pragma once
 
+#include <memory>
+#include <string>
+#include <vector>
+
 #include "shader.h"
 #include "model.h"
 #include "texture.h"
@@ -8,7 +12,8 @@
 class Car
 {
 public:
-	Car(const std::string& modelPath, const std::string& textureSpec, const std::string& textureDiff);
+	Car(const std::string& modelPath, const std::string& mtlPath,
+		const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath);
 	~Car();
 
 	void setPosition(const glm::vec3& p) { m_position = p; }
@@ -18,13 +23,18 @@ public:
 	void draw(Shader& shader, Camera& camera);
 
 private:
+	// Keep this order the same as the constructor's initializer list
 	glm::vec3 m_position;
-	glm::vec3 m_rotation;
+	glm::vec3 m_rotation;      // degrees
 	glm::vec3 m_scale;
-	Model m_model;
-	Texture m_diffuse;
-
 	float m_fit;
+	Model m_model;
 
-	std::shared_ptr<Texture> m_specular;
+	std::shared_ptr<Texture> m_aluminium;
+	std::shared_ptr<Texture> m_grille;
+	std::shared_ptr<Texture> m_trim;
+
+	// One entry per material in the model (m_model.parts()).
+	// Empty = that material has no texture, so it is drawn in its .mtl colour.
+	std::vector<std::shared_ptr<Texture>> m_partTextures;
 };
