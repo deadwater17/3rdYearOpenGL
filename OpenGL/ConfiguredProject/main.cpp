@@ -13,6 +13,7 @@
 #include "EBO.h"
 #include "camera.h"
 #include "table.h"
+#include "car.h"
 #include "skybox.h"
 
 #include "Mesh.h"
@@ -216,8 +217,9 @@ int main()
 	// Creates camera object
 	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
 
-	// Add the skybox code here
 	Skybox skybox("resource/hdr/sky.hdr");
+
+	Car car("resource/models/r8.obj", "resource/Texture/WoodSeemles.jpg", "resource/Texture/WoodSeemles.jpg");
 
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
@@ -244,6 +246,8 @@ int main()
 		floor.Draw(shaderProgram, camera);
 		
 		table.draw(shaderProgram, camera);
+
+		car.draw(shaderProgram, camera);
 
 		light.Draw(lightShader, camera);
 
