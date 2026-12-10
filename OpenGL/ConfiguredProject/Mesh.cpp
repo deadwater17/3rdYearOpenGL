@@ -37,7 +37,7 @@ Mesh::Mesh(
 }
 
 
-void Mesh::Draw(Shader& shader, Camera& camera)
+void Mesh::draw(Shader& shader, Camera& camera)
 {
     // Activate shader
     shader.Activate();

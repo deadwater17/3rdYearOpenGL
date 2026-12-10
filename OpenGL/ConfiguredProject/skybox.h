@@ -16,7 +16,7 @@ public:
 	Skybox(const Skybox&) = delete;
 	Skybox& operator=(const Skybox&) = delete;
 
-	void Draw(const glm::mat4& view, const glm::mat4& projection);
+	void draw(const glm::mat4& view, const glm::mat4& projection);
 
 	float exposure = 1.0f;
 

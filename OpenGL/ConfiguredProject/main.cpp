@@ -15,6 +15,7 @@
 #include "table.h"
 #include "car.h"
 #include "skybox.h"
+#include "floor.h"
 
 #include "Mesh.h"
 
@@ -168,25 +169,23 @@ int main()
 	// Texture data
 	Texture textures[]
 	{
-		Texture("resource/png/planks.png", "diffuse"),
-		Texture("resource/png/planksSpec.png", "specular")
+		Texture("resource/png/concrete_diffuse.png", "diffuse"),
+		Texture("resource/png/concrete.png", "specular")
 	};
 
 
 	Shader shaderProgram("default.vert", "default.frag");
-	// Store mesh data in vectors for the mesh
-	std::vector <Vertex> verts(vertices3, vertices3 + sizeof(vertices3) / sizeof(Vertex));
-	std::vector <GLuint> ind(indices3, indices3 + sizeof(indices3) / sizeof(GLuint));
-	std::vector <Texture> tex(textures, textures + sizeof(textures) / sizeof(Texture));
-	// Create floor mesh
-	Mesh floor(verts, ind, tex);
 
+	Floor floor("resource/png/concrete_diffuse.png", 
+		"resource/png/concrete.png",
+		glm::vec3(0.0f, 0.0f, 0.0f), 5.0f, 5.0f);
 
 	// Shader for light cube
 	Shader lightShader("light.vert", "light.frag");
 	// Store mesh data in vectors for the mesh
 	std::vector <Vertex> lightVerts(lightVertices, lightVertices + sizeof(lightVertices) / sizeof(Vertex));
 	std::vector <GLuint> lightInd(lightIndices, lightIndices + sizeof(lightIndices) / sizeof(GLuint));
+	std::vector <Texture> tex;
 	// Create light mesh
 	Mesh light(lightVerts, lightInd, tex);
 
@@ -224,6 +223,7 @@ int main()
 		"resource/png/r8_Aluminum.jpg", 
 		"resource/png/r8_grille.jpg", 
 		"resource/png/r8_trim.jpg");
+
 	// Debug for Version
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
@@ -245,15 +245,15 @@ int main()
 		shaderProgram.Activate();
 		glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
 		
-		skybox.Draw(camera.view, camera.projection);
+		skybox.draw(camera.view, camera.projection);
 
-		floor.Draw(shaderProgram, camera);
+		floor.draw(shaderProgram, camera);
 		
 		table.draw(shaderProgram, camera);
 
 		car.draw(shaderProgram, camera);
 
-		light.Draw(lightShader, camera);
+		light.draw(lightShader, camera);
 
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)

@@ -156,7 +156,7 @@ GLuint Skybox::ConvertToCubemap(GLuint equirectTexture, int size)
 	return cube;
 }
 
-void Skybox::Draw(const glm::mat4& view, const glm::mat4& projection)
+void Skybox::draw(const glm::mat4& view, const glm::mat4& projection)
 {
 	glDepthMask(GL_FALSE);
 

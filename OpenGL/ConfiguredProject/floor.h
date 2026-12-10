@@ -1,0 +1,26 @@
+#pragma once
+
+#include <memory>
+#include <string>
+
+#include <glm/glm.hpp>
+
+#include "shader.h"
+#include "camera.h"
+#include "Mesh.h"
+#include "texture.h"
+
+class Floor
+{
+public:
+	Floor(const std::string& diffusePath, const std::string& specularPath,
+		const glm::vec3& position, float width, float depth);
+
+	void setPosition(const glm::vec3& p) { m_position = p; }
+
+	void draw(Shader& shader, Camera& camera);
+
+private:
+	glm::vec3 m_position;
+	std::shared_ptr<Mesh> m_mesh;
+};

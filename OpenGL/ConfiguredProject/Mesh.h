@@ -24,6 +24,6 @@ public:
         std::vector<Texture>& textures
     );
 
-    void Draw(Shader& shader, Camera& camera);
+    void draw(Shader& shader, Camera& camera);
 };
 #endif

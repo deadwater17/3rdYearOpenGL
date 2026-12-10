@@ -34,7 +34,6 @@ private:
 	std::shared_ptr<Texture> m_grille;
 	std::shared_ptr<Texture> m_trim;
 
-	// One entry per material in the model (m_model.parts()).
 	// Empty = that material has no texture, so it is drawn in its .mtl colour.
 	std::vector<std::shared_ptr<Texture>> m_partTextures;
 };

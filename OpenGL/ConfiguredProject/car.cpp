@@ -48,8 +48,6 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 	m_grille = std::make_shared<Texture>(requireFile(grillePath), "diffuse");
 	m_trim = std::make_shared<Texture>(requireFile(trimPath), "diffuse");
 
-	// Choose a texture for each material from its name in the .mtl.
-	// "alumin" matches both "aluminium" and "aluminum".
 	const std::vector<Model::Part>& parts = m_model.parts();
 
 	std::cout << "[Car] " << parts.size() << " materials:" << std::endl;
@@ -65,11 +63,12 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 		m_partTextures.push_back(tex);
 		std::cout << "  \"" << parts[i].name << "\" -> " << label << std::endl;
 	}
+
+	std::cout << "" << std::endl;
 }
 
 Car::~Car()
-{
-}
+{}
 
 void Car::draw(Shader& shader, Camera& camera)
 {
@@ -112,8 +111,6 @@ void Car::draw(Shader& shader, Camera& camera)
 			glUniform3f(colourLoc, parts[i].diffuse.x, parts[i].diffuse.y, parts[i].diffuse.z);
 		}
 
-		// The same texture doubles as the specular map (unit 1): bright metal gets highlights,
-		// dark parts stay matte. Untextured materials get none.
 		glActiveTexture(GL_TEXTURE0 + 1);
 		if (tex) tex->bind();
 		else     glBindTexture(GL_TEXTURE_2D, 0);
