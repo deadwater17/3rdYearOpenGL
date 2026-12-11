@@ -6,18 +6,19 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "glm/glm.hpp"
 
-#include "shader.h"
-#include "texture.h"
+#include "Mesh.h"
 #include "VBO.h"
 #include "VAO.h"
 #include "EBO.h"
+#include "shader.h"
+#include "texture.h"
+
 #include "camera.h"
 #include "table.h"
 #include "car.h"
 #include "skybox.h"
 #include "floor.h"
-
-#include "Mesh.h"
+#include "shelf.h"
 
 #define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING
 
@@ -141,6 +142,8 @@ GLuint lightIndices[] =
 	4, 6, 7
 };
 
+const char* shader[] =
+{ "light.frag", "default.frag","Blinn_Phong.frag", "Disney_Principled.frag", "Cook_Torrance.frag" };
 
 
 int main()
@@ -166,22 +169,14 @@ int main()
 	gladLoadGL();
 	glViewport(0, 0, width, height);
 
-	// Texture data
-	Texture textures[]
-	{
-		Texture("resource/png/concrete_diffuse.png", "diffuse"),
-		Texture("resource/png/concrete.png", "specular")
-	};
-
-
-	Shader shaderProgram("default.vert", "default.frag");
+	Shader shaderProgram("default.vert", shader[1]);
 
 	Floor floor("resource/png/concrete_diffuse.png", 
 		"resource/png/concrete.png",
 		glm::vec3(0.0f, 0.0f, 0.0f), 5.0f, 5.0f);
 
 	// Shader for light cube
-	Shader lightShader("light.vert", "light.frag");
+	Shader lightShader("light.vert", shader[0]);
 	// Store mesh data in vectors for the mesh
 	std::vector <Vertex> lightVerts(lightVertices, lightVertices + sizeof(lightVertices) / sizeof(Vertex));
 	std::vector <GLuint> lightInd(lightIndices, lightIndices + sizeof(lightIndices) / sizeof(GLuint));
@@ -210,9 +205,6 @@ int main()
 
 	Table table("resource/models/table.obj", "resource/png/WoodSeemles.jpg", "resource/png/WoodSeemles.jpg");
 
-	// Enables the Depth Buffer
-	glEnable(GL_DEPTH_TEST);
-
 	// Creates camera object
 	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
 
@@ -224,9 +216,16 @@ int main()
 		"resource/png/r8_grille.jpg", 
 		"resource/png/r8_trim.jpg");
 
+	Shelf shelf("resource/models/shelf.obj", 
+		"resource/png/shelf_wood.jpg", 
+		"resource/png/shelf_wood.jpg");
+
 	// Debug for Version
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
+
+	// Enables the Depth Buffer
+	glEnable(GL_DEPTH_TEST);
 
 	// Main while loop
 	while (!glfwWindowShouldClose(window))
@@ -252,6 +251,8 @@ int main()
 		table.draw(shaderProgram, camera);
 
 		car.draw(shaderProgram, camera);
+
+		shelf.draw(shaderProgram, camera);
 
 		light.draw(lightShader, camera);
 
