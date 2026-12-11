@@ -112,7 +112,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\glm;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\KHR;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\GLFW;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\glad;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\imgui\backends;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\imgui;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\glm;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\KHR;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\GLFW;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\glad;D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\include\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -139,7 +139,10 @@
     <ClCompile Include="car.cpp" />
     <ClCompile Include="EBO.cpp" />
     <ClCompile Include="floor.cpp" />
+    <ClCompile Include="frame_counter.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="light.cpp" />
+    <ClCompile Include="light.h" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
     <ClCompile Include="shader.cpp" />
@@ -169,6 +172,7 @@
     <ClInclude Include="car.h" />
     <ClInclude Include="EBO.h" />
     <ClInclude Include="floor.h" />
+    <ClInclude Include="frame_counter.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="model.h" />
     <ClInclude Include="shader.h" />
