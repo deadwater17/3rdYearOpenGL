@@ -1,5 +1,4 @@
 #pragma once
-#include <GLFW/glfw3.h>
 #include <chrono>
 
 class FPSCounter
@@ -13,7 +12,8 @@ private:
 public:
     FPSCounter();
 
-    void Update(GLFWwindow* window);
+    void Update();
 
     double GetFPS() const;
 };
+

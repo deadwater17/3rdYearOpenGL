@@ -22,6 +22,15 @@
     <Filter Include="Resource Files\Obj Files">
       <UniqueIdentifier>{d6988499-4765-49c3-aeff-15e2fb56a148}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Analysis">
+      <UniqueIdentifier>{0caafa9d-ef7e-4162-b1a6-1583e52125bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Analysis\imgui">
+      <UniqueIdentifier>{2733e789-9e31-4726-9d90-5027f765bbbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Analysis">
+      <UniqueIdentifier>{c87d0616-31be-44a3-809f-6d8a296f9dfe}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="glad.c">
@@ -75,8 +84,32 @@
     <ClCompile Include="light.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="frame_counter.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="FPS_counter.cpp">
+      <Filter>Source Files\Analysis</Filter>
+    </ClCompile>
+    <ClCompile Include="performance_monitor.cpp">
+      <Filter>Source Files\Analysis</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_draw.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_impl_glfw.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_impl_opengl3.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_tables.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="imgui_widgets.cpp">
+      <Filter>Source Files\Analysis\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="frame_timer.cpp">
+      <Filter>Source Files\Analysis</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -154,8 +187,17 @@
     <ClInclude Include="shelf.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="frame_counter.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="imgui.h">
+      <Filter>Resource Files\Shaders</Filter>
+    </ClInclude>
+    <ClInclude Include="frame_timer.h">
+      <Filter>Header Files\Analysis</Filter>
+    </ClInclude>
+    <ClInclude Include="FPS_counter.h">
+      <Filter>Header Files\Analysis</Filter>
+    </ClInclude>
+    <ClInclude Include="performance_monitor.h">
+      <Filter>Header Files\Analysis</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

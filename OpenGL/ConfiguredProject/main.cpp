@@ -21,11 +21,10 @@
 #include "shelf.h"
 #include "light.h"
 
-#include "imgui.h"
-#include "backends/imgui_impl_glfw.h"
-#include "backends/imgui_impl_opengl3.h"
+#include "performance_monitor.h"
 
-#include "frame_counter.h"
+#include "frame_timer.h"
+#include "FPS_counter.h"
 
 #define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING
 
@@ -152,7 +151,6 @@ GLuint lightIndices[] =
 const char* shader[] =
 { "light.frag", "default.frag","Blinn_Phong.frag", "Disney_Principled.frag", "Cook_Torrance.frag" };
 
-
 int main()
 {
 	// Initialize GLFW
@@ -175,6 +173,18 @@ int main()
 
 	gladLoadGL();
 	glViewport(0, 0, width, height);
+
+	PerformanceMonitor performanceMonitor;
+
+	if (!performanceMonitor.Initialise(window))
+	{
+		std::cout << "Failed to initialise Performance Monitor" << std::endl;
+
+		glfwDestroyWindow(window);
+		glfwTerminate();
+
+		return -1;
+	}
 
 	Shader shaderProgram("default.vert", shader[1]);
 
@@ -214,15 +224,19 @@ int main()
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
 
+
+	// Analysis
+	PerformanceMonitor pfm;
+	FrameTimer frameTimer;
+	FPSCounter fpsCounter;
+
 	// Enables the Depth Buffer
 	glEnable(GL_DEPTH_TEST);
 
-	// Analysis
-	FPSCounter frameCounter;
-
 	// Main while loop
-	while (!glfwWindowShouldClose(window))
+	while (!glfwWindowShouldClose(window) && !performanceMonitor.ShouldClose())
 	{
+		frameTimer.Start();
 		// Specify the color of the background
 		glClearColor(0.07f, 0.13f, 0.17f, 1.0f);
 		// Clean the back buffer and depth buffer
@@ -231,6 +245,7 @@ int main()
 
 		// Handles camera inputs
 		camera.Inputs(window);
+
 		// Updates and exports the camera matrix to the Vertex Shader
 		camera.updateMatrix(45.0f, 0.1f, 100.0f);
 
@@ -256,13 +271,21 @@ int main()
 			//std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
 		}
 
+		frameTimer.Stop();
+		fpsCounter.Update();
+
+		performanceMonitor.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime());
+
+		// Display the main scene
 		glfwSwapBuffers(window);
+		// Process window events
 		glfwPollEvents();
 
 	}
 
 	//shaderProgram.~Shader();
 	//lightShader.~Shader();
+	performanceMonitor.Shutdown();
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

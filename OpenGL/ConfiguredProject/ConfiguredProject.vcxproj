@@ -139,12 +139,24 @@
     <ClCompile Include="car.cpp" />
     <ClCompile Include="EBO.cpp" />
     <ClCompile Include="floor.cpp" />
-    <ClCompile Include="frame_counter.cpp" />
+    <ClCompile Include="FPS_counter.cpp" />
+    <ClCompile Include="frame_timer.cpp" />
     <ClCompile Include="glad.c" />
-    <ClCompile Include="light.cpp" />
-    <ClCompile Include="light.h" />
+    <ClCompile Include="imgui.cpp" />
+    <ClCompile Include="imgui_draw.cpp" />
+    <ClCompile Include="imgui_impl_glfw.cpp" />
+    <ClCompile Include="imgui_impl_opengl3.cpp" />
+    <ClCompile Include="imgui_tables.cpp" />
+    <ClCompile Include="imgui_widgets.cpp" />
+    <ClCompile Include="light.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="light.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
+    <ClCompile Include="performance_monitor.cpp" />
     <ClCompile Include="shader.cpp" />
     <ClCompile Include="shelf.cpp" />
     <ClCompile Include="skybox.cpp" />
@@ -172,9 +184,12 @@
     <ClInclude Include="car.h" />
     <ClInclude Include="EBO.h" />
     <ClInclude Include="floor.h" />
-    <ClInclude Include="frame_counter.h" />
+    <ClInclude Include="frame_timer.h" />
+    <ClInclude Include="FPS_counter.h" />
+    <ClInclude Include="imgui.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="model.h" />
+    <ClInclude Include="performance_monitor.h" />
     <ClInclude Include="shader.h" />
     <ClInclude Include="shelf.h" />
     <ClInclude Include="skybox.h" />
