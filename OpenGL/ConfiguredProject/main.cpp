@@ -22,6 +22,7 @@
 #include "light.h"
 
 #include "performance_monitor.h"
+#include "performance_data.h"
 
 #include "frame_timer.h"
 #include "FPS_counter.h"
@@ -174,9 +175,9 @@ int main()
 	gladLoadGL();
 	glViewport(0, 0, width, height);
 
-	PerformanceMonitor pfm;
+	PerformanceMonitor performanceMonitor;
 
-	if (!pfm.Initialise(window))
+	if (!performanceMonitor.Initialise(window))
 	{
 		std::cout << "Failed to initialise Performance Monitor" << std::endl;
 
@@ -197,7 +198,28 @@ int main()
 	else
 		std::cout << "GPU monitoring connected to: " << gpuUtil.GetGPUName() << std::endl;
 
-	Shader shaderProgram("default.vert", shader[1]);
+
+	// Shader Initialisation
+	Shader defaultShader("default.vert", "default.frag");
+	Shader blinnPhongShader("default.vert", "Blinn_Phong.frag");
+	Shader disneyShader("default.vert", "Disney_Principled.frag");
+	Shader cookTorranceShader("default.vert", "Cook_Torrance.frag");
+
+	Shader* shaderPrograms[] =
+	{
+		&defaultShader,
+		&blinnPhongShader,
+		&disneyShader,
+		&cookTorranceShader
+	};
+
+	int selectedShader = performanceMonitor.GetSelectedShaderIndex();
+
+	Shader& shaderProgram = *shaderPrograms[selectedShader];
+
+	shaderProgram.Activate();
+
+	//Shader shaderProgram("default.vert", shader[1]);
 
 	Floor floor("resource/png/concrete_diffuse.png", 
 		"resource/png/concrete.png",
@@ -210,7 +232,7 @@ int main()
 	glm::mat4 objectModel = glm::mat4(1.0f);
 	objectModel = glm::translate(objectModel, objectPos);
 
-	shaderProgram.Activate();
+	//shaderProgram.Activate(); // Can delete
 	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
 	light.applyTo(shaderProgram);
 
@@ -239,12 +261,20 @@ int main()
 	// Analysis
 	FrameTimer frameTimer;
 	FPSCounter fpsCounter;
+	PerformanceData performanceData;
+
+	if (!performanceData.StartRecording(
+		"performance_data.csv",
+		"Default"))
+	{
+		std::cout << "Failed to create performance CSV" << std::endl;
+	}
 
 	// Enables the Depth Buffer
 	glEnable(GL_DEPTH_TEST);
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window) && !pfm.ShouldClose())
+	while (!glfwWindowShouldClose(window) && !performanceMonitor.ShouldClose())
 	{
 		frameTimer.Start();
 		// Specify the color of the background
@@ -286,7 +316,9 @@ int main()
 
 		gpuUtil.Update();
 
-		pfm.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
+		performanceData.RecordFrame(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
+
+		performanceMonitor.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
 
 		// Display the main scene
 		glfwSwapBuffers(window);
@@ -295,9 +327,10 @@ int main()
 
 	}
 
+	performanceData.StopRecording();
 	//shaderProgram.~Shader();
 	//lightShader.~Shader();
-	pfm.Shutdown();
+	performanceMonitor.Shutdown();
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

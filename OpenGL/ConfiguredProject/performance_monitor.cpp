@@ -7,8 +7,8 @@ bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
 
     // Create a second GLFW window sharing the main context
     m_PerformanceWindow = glfwCreateWindow(
-        450,
-        350,
+        550,
+        500,
         "Performance Monitor",
         nullptr,
         mainWindow
@@ -19,8 +19,6 @@ bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
 
     glfwMakeContextCurrent(m_PerformanceWindow);
 
-    // No vsync on this window. Every swap would otherwise wait for the screen refresh,
-    // and with two windows that would cap (and distort) the frame rate being measured.
     glfwSwapInterval(0);
 
     // Initialise ImGui
@@ -38,7 +36,11 @@ bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
     return true;
 }
 
-void PerformanceMonitor::Render(double fps, double frameTime, const GPUMonitor& gpuMonitor)
+
+void PerformanceMonitor::Render(
+    double fps,
+    double frameTime,
+    const GPUMonitor& gpuMonitor)
 {
     // Switch to monitor context
     glfwMakeContextCurrent(m_PerformanceWindow);
@@ -48,11 +50,22 @@ void PerformanceMonitor::Render(double fps, double frameTime, const GPUMonitor& 
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
+    // Shader names
+    const char* shaderNames[] =
+    {
+        "Default",
+        "Blinn-Phong",
+        "Disney Principled",
+        "Cook-Torrance"
+    };
+
+    const int shaderCount = 4;
+
     // Performance interface
     ImGui::Begin("Performance Statistics");
 
     ImGui::Text("FPS: %.1f", fps);
-    ImGui::Text("Frame Time: %.1f", frameTime);
+    ImGui::Text("Frame Time: %.2f ms", frameTime);
 
     ImGui::Separator();
 
@@ -60,14 +73,53 @@ void PerformanceMonitor::Render(double fps, double frameTime, const GPUMonitor& 
 
     if (gpuMonitor.IsAvailable())
     {
-        ImGui::Text("GPU: %s", gpuMonitor.GetGPUName().c_str());
-        ImGui::Text("GPU Utilisation: %u%%", gpuMonitor.GetGPUUtilisation());
-        ImGui::Text("GPU Memory Utilisation: %u%%", gpuMonitor.GetMemoryUtilisation());
+        ImGui::Text("GPU: %s",
+            gpuMonitor.GetGPUName().c_str());
+
+        ImGui::Text("GPU Utilisation: %u%%",
+            gpuMonitor.GetGPUUtilisation());
+
+        ImGui::Text("GPU Memory Utilisation: %u%%",
+            gpuMonitor.GetMemoryUtilisation());
     }
     else
     {
         ImGui::Text("GPU Utilisation: N/A");
-        ImGui::TextWrapped("GPU status: %s", gpuMonitor.GetStatus().c_str());
+
+        ImGui::TextWrapped("GPU status: %s",
+            gpuMonitor.GetStatus().c_str());
+    }
+
+    // Performance settings
+    ImGui::Separator();
+
+    ImGui::Text("Performance Settings");
+
+    ImGui::Text("Lighting Model:");
+
+    // Previous shader
+    if (ImGui::ArrowButton("##PreviousShader", ImGuiDir_Left))
+    {
+        m_selectedShader--;
+
+        if (m_selectedShader < 0)
+            m_selectedShader = shaderCount - 1;
+    }
+
+    ImGui::SameLine();
+
+    // Currently selected shader
+    ImGui::Text("%s", shaderNames[m_selectedShader]);
+
+    ImGui::SameLine();
+
+    // Next shader
+    if (ImGui::ArrowButton("##NextShader", ImGuiDir_Right))
+    {
+        m_selectedShader++;
+
+        if (m_selectedShader >= shaderCount)
+            m_selectedShader = 0;
     }
 
     ImGui::End();
@@ -76,20 +128,34 @@ void PerformanceMonitor::Render(double fps, double frameTime, const GPUMonitor& 
     ImGui::Render();
 
     int width, height;
-    glfwGetFramebufferSize(m_PerformanceWindow, &width, &height);
+
+    glfwGetFramebufferSize(
+        m_PerformanceWindow,
+        &width,
+        &height
+    );
 
     glViewport(0, 0, width, height);
 
     glClearColor(0.12f, 0.12f, 0.12f, 1.0f);
+
     glClear(GL_COLOR_BUFFER_BIT);
 
-    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    ImGui_ImplOpenGL3_RenderDrawData(
+        ImGui::GetDrawData()
+    );
 
     glfwSwapBuffers(m_PerformanceWindow);
 
     // Restore main OpenGL context
     glfwMakeContextCurrent(m_mainWindow);
 }
+
+int PerformanceMonitor::GetSelectedShaderIndex() const
+{
+    return m_selectedShader;
+}
+
 
 bool PerformanceMonitor::ShouldClose() const
 {

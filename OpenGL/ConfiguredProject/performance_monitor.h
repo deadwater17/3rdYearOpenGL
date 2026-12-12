@@ -18,7 +18,11 @@ public:
 
     void Shutdown();
 
+    int GetSelectedShaderIndex() const;
+
 private:
-    GLFWwindow* m_PerformanceWindow = nullptr;
-    GLFWwindow* m_mainWindow = nullptr;
+    GLFWwindow* m_PerformanceWindow;
+    GLFWwindow* m_mainWindow;
+
+    int m_selectedShader = 0;
 };

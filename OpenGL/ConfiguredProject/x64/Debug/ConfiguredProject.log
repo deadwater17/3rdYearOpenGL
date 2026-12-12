@@ -16,18 +16,19 @@
   light.h
   main.cpp
   Mesh.cpp
+  performance_data.cpp
   performance_monitor.cpp
   shader.cpp
-  shelf.cpp
   Generating Code...
   Compiling...
+  shelf.cpp
   skybox.cpp
   stb.cpp
   table.cpp
   texture.cpp
   VAO.cpp
-D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\VAO.cpp(11,63): warning C4244: 'argument': conversion from 'GLsizeiptr' to 'GLsizei', possible loss of data
   VBO.cpp
+D:\Users\tjjju\OneDrive - Bournemouth University\3rd Year\Graphics and Computational Programming\OpenGL\OpenGL\ConfiguredProject\VAO.cpp(11,63): warning C4244: 'argument': conversion from 'GLsizeiptr' to 'GLsizei', possible loss of data
   Generating Code...
   glad.c
 x64\Debug\light.obj : warning LNK4042: object specified more than once; extras ignored

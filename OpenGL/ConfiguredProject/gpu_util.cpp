@@ -135,7 +135,6 @@ bool GPUMonitor::Initialise(const char* openGLVendor, const char* openGLRenderer
         }
     }
 
-    // If the machine exposes exactly one NVIDIA GPU, it is unambiguous.
     if (matchedDevice == nullptr && deviceCount == 1)
     {
         if (getHandle(0, &matchedDevice) == 0 && matchedDevice != nullptr)
@@ -159,7 +158,6 @@ bool GPUMonitor::Initialise(const char* openGLVendor, const char* openGLRenderer
     m_status = "Connected to NVIDIA NVML";
     m_hasSample = false;
 
-    // Get an initial reading immediately.
     Update();
     return true;
 #else

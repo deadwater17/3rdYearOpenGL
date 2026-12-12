@@ -157,6 +157,7 @@
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
+    <ClCompile Include="performance_data.cpp" />
     <ClCompile Include="performance_monitor.cpp" />
     <ClCompile Include="shader.cpp" />
     <ClCompile Include="shelf.cpp" />
@@ -191,6 +192,7 @@
     <ClInclude Include="imgui.h" />
     <ClInclude Include="Mesh.h" />
     <ClInclude Include="model.h" />
+    <ClInclude Include="performance_data.h" />
     <ClInclude Include="performance_monitor.h" />
     <ClInclude Include="shader.h" />
     <ClInclude Include="shelf.h" />

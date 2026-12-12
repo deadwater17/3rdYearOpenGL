@@ -15,7 +15,7 @@ void FPSCounter::Update()
         currentTime - m_previousTime
     ).count();
 
-    if (elapsedTime >= 1.0)
+    if (elapsedTime >= 0.25)
     {
         m_fps = m_frameCount / elapsedTime;
 
