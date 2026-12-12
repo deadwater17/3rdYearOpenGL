@@ -111,6 +111,9 @@
     <ClCompile Include="frame_timer.cpp">
       <Filter>Source Files\Analysis</Filter>
     </ClCompile>
+    <ClCompile Include="gpu_util.cpp">
+      <Filter>Source Files\Analysis</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="default.vert">
@@ -197,6 +200,9 @@
       <Filter>Header Files\Analysis</Filter>
     </ClInclude>
     <ClInclude Include="performance_monitor.h">
+      <Filter>Header Files\Analysis</Filter>
+    </ClInclude>
+    <ClInclude Include="gpu_util.h">
       <Filter>Header Files\Analysis</Filter>
     </ClInclude>
   </ItemGroup>

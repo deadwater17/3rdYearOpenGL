@@ -174,9 +174,9 @@ int main()
 	gladLoadGL();
 	glViewport(0, 0, width, height);
 
-	PerformanceMonitor performanceMonitor;
+	PerformanceMonitor pfm;
 
-	if (!performanceMonitor.Initialise(window))
+	if (!pfm.Initialise(window))
 	{
 		std::cout << "Failed to initialise Performance Monitor" << std::endl;
 
@@ -185,6 +185,17 @@ int main()
 
 		return -1;
 	}
+
+	const char* gpuVendor = reinterpret_cast<const char*>(glGetString(GL_VENDOR));
+	const char* gpuRenderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
+	std::cout << "GPU Vendor: " << (gpuVendor ? gpuVendor : "Unknown") << std::endl;
+	std::cout << "GPU Renderer: " << (gpuRenderer ? gpuRenderer : "Unknown") << std::endl;
+
+	GPUMonitor gpuUtil;
+	if (!gpuUtil.Initialise(gpuVendor, gpuRenderer))
+		std::cout << "GPU monitoring unavailable: " << gpuUtil.GetStatus() << std::endl;
+	else
+		std::cout << "GPU monitoring connected to: " << gpuUtil.GetGPUName() << std::endl;
 
 	Shader shaderProgram("default.vert", shader[1]);
 
@@ -226,7 +237,6 @@ int main()
 
 
 	// Analysis
-	PerformanceMonitor pfm;
 	FrameTimer frameTimer;
 	FPSCounter fpsCounter;
 
@@ -234,7 +244,7 @@ int main()
 	glEnable(GL_DEPTH_TEST);
 
 	// Main while loop
-	while (!glfwWindowShouldClose(window) && !performanceMonitor.ShouldClose())
+	while (!glfwWindowShouldClose(window) && !pfm.ShouldClose())
 	{
 		frameTimer.Start();
 		// Specify the color of the background
@@ -274,7 +284,9 @@ int main()
 		frameTimer.Stop();
 		fpsCounter.Update();
 
-		performanceMonitor.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime());
+		gpuUtil.Update();
+
+		pfm.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
 
 		// Display the main scene
 		glfwSwapBuffers(window);
@@ -285,7 +297,7 @@ int main()
 
 	//shaderProgram.~Shader();
 	//lightShader.~Shader();
-	performanceMonitor.Shutdown();
+	pfm.Shutdown();
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

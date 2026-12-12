@@ -1,9 +1,5 @@
-
 #include "performance_monitor.h"
 
-#include "imgui.h"
-#include "backends/imgui_impl_glfw.h"
-#include "backends/imgui_impl_opengl3.h"
 
 bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
 {
@@ -23,6 +19,10 @@ bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
 
     glfwMakeContextCurrent(m_PerformanceWindow);
 
+    // No vsync on this window. Every swap would otherwise wait for the screen refresh,
+    // and with two windows that would cap (and distort) the frame rate being measured.
+    glfwSwapInterval(0);
+
     // Initialise ImGui
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -38,7 +38,7 @@ bool PerformanceMonitor::Initialise(GLFWwindow* mainWindow)
     return true;
 }
 
-void PerformanceMonitor::Render(double fps, double frameTime)
+void PerformanceMonitor::Render(double fps, double frameTime, const GPUMonitor& gpuMonitor)
 {
     // Switch to monitor context
     glfwMakeContextCurrent(m_PerformanceWindow);
@@ -57,8 +57,18 @@ void PerformanceMonitor::Render(double fps, double frameTime)
     ImGui::Separator();
 
     ImGui::Text("GPU Statistics");
-    ImGui::Text("GPU Utilisation: Not connected");
-    ImGui::Text("GPU Render Time: Not connected");
+
+    if (gpuMonitor.IsAvailable())
+    {
+        ImGui::Text("GPU: %s", gpuMonitor.GetGPUName().c_str());
+        ImGui::Text("GPU Utilisation: %u%%", gpuMonitor.GetGPUUtilisation());
+        ImGui::Text("GPU Memory Utilisation: %u%%", gpuMonitor.GetMemoryUtilisation());
+    }
+    else
+    {
+        ImGui::Text("GPU Utilisation: N/A");
+        ImGui::TextWrapped("GPU status: %s", gpuMonitor.GetStatus().c_str());
+    }
 
     ImGui::End();
 
