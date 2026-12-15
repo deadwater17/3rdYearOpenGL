@@ -137,10 +137,12 @@
   <ItemGroup>
     <ClCompile Include="camera.cpp" />
     <ClCompile Include="car.cpp" />
+    <ClCompile Include="cardboard_box.cpp" />
     <ClCompile Include="EBO.cpp" />
     <ClCompile Include="floor.cpp" />
     <ClCompile Include="FPS_counter.cpp" />
     <ClCompile Include="frame_timer.cpp" />
+    <ClCompile Include="garage.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="gpu_util.cpp" />
     <ClCompile Include="imgui.cpp" />
@@ -184,10 +186,12 @@
   <ItemGroup>
     <ClInclude Include="camera.h" />
     <ClInclude Include="car.h" />
+    <ClInclude Include="cardboard_box.h" />
     <ClInclude Include="EBO.h" />
     <ClInclude Include="floor.h" />
     <ClInclude Include="frame_timer.h" />
     <ClInclude Include="FPS_counter.h" />
+    <ClInclude Include="garage.h" />
     <ClInclude Include="gpu_util.h" />
     <ClInclude Include="imgui.h" />
     <ClInclude Include="Mesh.h" />

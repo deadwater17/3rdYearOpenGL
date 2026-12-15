@@ -117,6 +117,12 @@
     <ClCompile Include="performance_data.cpp">
       <Filter>Source Files\Analysis</Filter>
     </ClCompile>
+    <ClCompile Include="garage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cardboard_box.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="default.vert">
@@ -210,6 +216,12 @@
     </ClInclude>
     <ClInclude Include="performance_data.h">
       <Filter>Header Files\Analysis</Filter>
+    </ClInclude>
+    <ClInclude Include="garage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="cardboard_box.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

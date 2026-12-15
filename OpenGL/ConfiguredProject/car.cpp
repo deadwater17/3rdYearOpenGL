@@ -39,11 +39,10 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 	const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath)
 	: m_position(-0.5f, 0.0f, -0.6f),
 	m_rotation(0.0f),
-	m_scale(0.4f),
+	m_scale(0.6f),
 	m_fit(0.001f),
 	m_model(requireFile(modelPath), requireFile(mtlPath))
 {
-	// requireFile() is called right before each load so a wrong path names the file
 	m_aluminium = std::make_shared<Texture>(requireFile(aluminiumPath), "diffuse");
 	m_grille = std::make_shared<Texture>(requireFile(grillePath), "diffuse");
 	m_trim = std::make_shared<Texture>(requireFile(trimPath), "diffuse");

@@ -20,6 +20,8 @@
 #include "floor.h"
 #include "shelf.h"
 #include "light.h"
+#include "garage.h"
+#include "cardboard_box.h"
 
 #include "performance_monitor.h"
 #include "performance_data.h"
@@ -149,9 +151,6 @@ GLuint lightIndices[] =
 	4, 6, 7
 };
 
-const char* shader[] =
-{ "light.frag", "default.frag","Blinn_Phong.frag", "Disney_Principled.frag", "Cook_Torrance.frag" };
-
 int main()
 {
 	// Initialize GLFW
@@ -221,10 +220,6 @@ int main()
 
 	//Shader shaderProgram("default.vert", shader[1]);
 
-	Floor floor("resource/png/concrete_diffuse.png", 
-		"resource/png/concrete.png",
-		glm::vec3(0.0f, 0.0f, 0.0f), 5.0f, 5.0f);
-
 	// Shader for light cube
 	Light light(glm::vec3(0.5f, 0.5f, 0.5f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
 
@@ -241,7 +236,17 @@ int main()
 	// Creates camera object
 	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
 
-	Skybox skybox("resource/hdr/sky.hdr");
+	Skybox skybox("resource/hdr/autumn_sky.hdr");
+
+	Floor floor("resource/png/concrete_diffuse.png",
+		"resource/png/concrete.png",
+		glm::vec3(0.0f, 0.0f, 0.0f), 4.5f, 6.0f);
+
+	Garage garage(
+		{ "resource/png/garage_wall.png",    "resource/png/garage_wall_specular.png" },
+		{ "resource/png/garage_ceiling.png", "resource/png/garage_ceiling_specular.png" },
+		{ "resource/png/garage_door.png",    "resource/png/garage_door_specular.png" }
+	);
 
 	Car car("resource/models/r8.obj", 
 		"resource/mtl/r8.mtl", 
@@ -253,10 +258,13 @@ int main()
 		"resource/png/shelf_wood.jpg", 
 		"resource/png/shelf_wood.jpg");
 
+	CardboardBox cbb("resource/models/CardboardBoxClosed.obj", 
+		"resource/png/CardboardBoxClosedAlbedo.png", 
+		"resource/png/CardboardBoxClosedRough.png");
+
 	// Debug for Version
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
-
 
 	// Analysis
 	FrameTimer frameTimer;
@@ -294,6 +302,10 @@ int main()
 		
 		skybox.draw(camera.view, camera.projection);
 
+		light.draw(camera);
+
+		garage.draw(shaderProgram, camera);
+
 		floor.draw(shaderProgram, camera);
 		
 		table.draw(shaderProgram, camera);
@@ -301,14 +313,14 @@ int main()
 		car.draw(shaderProgram, camera);
 
 		shelf.draw(shaderProgram, camera);
-
-		light.draw(camera);
+		
+		cbb.draw(shaderProgram, camera);
 
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
 		{
-			//std::cout << "Camera: " << camera.Position.x << ", " << camera.Position.y << ", " << camera.Position.z << std::endl;
-			//std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
+			std::cout << "Camera: " << camera.Position.x << ", " << camera.Position.y << ", " << camera.Position.z << std::endl;
+			std::cout << "View: " << camera.Orientation.x << ", " << camera.Orientation.y << ", " << camera.Orientation.z << std::endl;
 		}
 
 		frameTimer.Stop();
