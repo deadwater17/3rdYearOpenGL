@@ -13,7 +13,9 @@
 class Floor
 {
 public:
-	Floor(const std::string& diffusePath, const std::string& specularPath,
+	Floor(const std::string& armPath,
+		const std::string& diffPath,
+		const std::string& norPath,
 		const glm::vec3& position, float width, float depth);
 
 	void setPosition(const glm::vec3& p) { m_position = p; }

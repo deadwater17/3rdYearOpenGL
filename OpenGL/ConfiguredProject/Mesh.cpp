@@ -45,22 +45,31 @@ void Mesh::draw(Shader& shader, Camera& camera)
     // Bind VAO
     VAO.Bind();
 
-    // Count texture types
+    // Texture counters
     unsigned int numDiffuse = 0;
-    unsigned int numSpecular = 0;
+    unsigned int numARM = 0;
+    unsigned int numNormal = 0;
+
+    // Texture unit counter
+    unsigned int textureUnit = 0;
 
     for (unsigned int i = 0; i < textures.size(); i++)
     {
         std::string num;
         std::string type = textures[i].type;
 
+        // Identify texture type
         if (type == "diffuse")
         {
             num = std::to_string(numDiffuse++);
         }
-        else if (type == "specular")
+        else if (type == "arm")
         {
-            num = std::to_string(numSpecular++);
+            num = std::to_string(numARM++);
+        }
+        else if (type == "normal")
+        {
+            num = std::to_string(numNormal++);
         }
         else
         {
@@ -68,18 +77,19 @@ void Mesh::draw(Shader& shader, Camera& camera)
         }
 
         // Activate texture unit
-        glActiveTexture(GL_TEXTURE0 + i);
+        glActiveTexture(GL_TEXTURE0 + textureUnit);
 
-        // Set corresponding shader uniform
         std::string uniform = type + num;
 
         glUniform1i(
             glGetUniformLocation(shader.id, uniform.c_str()),
-            i
+            textureUnit
         );
 
         // Bind texture
         textures[i].bind();
+
+        textureUnit++;
     }
 
     // Reset active texture unit

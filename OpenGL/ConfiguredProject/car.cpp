@@ -9,14 +9,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-// Checks if the file is good
 static bool fileCheck(const std::string& path)
 {
 	std::ifstream f(path, std::ios::binary);
 	return f.good();
 }
 
-// Returns the path unchanged, or throws a clear "File not found" message
+
 static const std::string& requireFile(const std::string& path)
 {
 	if (!fileCheck(path))
@@ -26,7 +25,7 @@ static const std::string& requireFile(const std::string& path)
 	return path;
 }
 
-// True if 'text' contains 'word', ignoring upper/lower case
+// Just ignores the upper and lower cases
 static bool containsWord(const std::string& text, const std::string& word)
 {
 	std::string lower = text;
@@ -36,8 +35,9 @@ static bool containsWord(const std::string& text, const std::string& word)
 }
 
 Car::Car(const std::string& modelPath, const std::string& mtlPath,
-	const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath)
-	: m_position(-0.5f, 0.0f, -0.6f),
+	const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath
+	, const glm::vec3& position)
+	: m_position(position),
 	m_rotation(0.0f),
 	m_scale(0.6f),
 	m_fit(0.001f),

@@ -19,10 +19,13 @@ public:
     void Shutdown();
 
     int GetSelectedShaderIndex() const;
+    float GetLightHeight() const;
 
 private:
     GLFWwindow* m_PerformanceWindow;
     GLFWwindow* m_mainWindow;
 
     int m_selectedShader = 0;
+
+    float m_lightHeight = 0.5f;
 };

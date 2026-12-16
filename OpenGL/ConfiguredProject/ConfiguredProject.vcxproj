@@ -162,6 +162,7 @@
     <ClCompile Include="performance_data.cpp" />
     <ClCompile Include="performance_monitor.cpp" />
     <ClCompile Include="shader.cpp" />
+    <ClCompile Include="shadow_map.cpp" />
     <ClCompile Include="shelf.cpp" />
     <ClCompile Include="skybox.cpp" />
     <ClCompile Include="stb.cpp" />
@@ -179,6 +180,8 @@
     <None Include="hdr_to_cube.frag" />
     <None Include="light.frag" />
     <None Include="light.vert" />
+    <None Include="shadow_depth.frag" />
+    <None Include="shadow_depth.vert" />
     <None Include="skybox.frag" />
     <None Include="skybox.vert" />
     <None Include="street_skybox.hdr" />
@@ -199,6 +202,7 @@
     <ClInclude Include="performance_data.h" />
     <ClInclude Include="performance_monitor.h" />
     <ClInclude Include="shader.h" />
+    <ClInclude Include="shadow_map.h" />
     <ClInclude Include="shelf.h" />
     <ClInclude Include="skybox.h" />
     <ClInclude Include="table.h" />

@@ -60,9 +60,16 @@ void Light::draw(Camera& camera)
 	m_shader.Activate();
 
 	glm::mat4 model = glm::translate(glm::mat4(1.0f), m_position);
-	glUniformMatrix4fv(glGetUniformLocation(m_shader.id, "model"), 1, GL_FALSE, glm::value_ptr(model));
-	glUniform4f(glGetUniformLocation(m_shader.id, "lightColor"),
-		m_color.x, m_color.y, m_color.z, m_color.w);
+
+	glUniformMatrix4fv(
+		glGetUniformLocation(m_shader.id, "model"),
+		1, GL_FALSE, glm::value_ptr(model)
+	);
+
+	glUniform4f(
+		glGetUniformLocation(m_shader.id, "lightColor"),
+		m_color.x, m_color.y, m_color.z, m_color.w
+	);
 
 	m_mesh->draw(m_shader, camera);
 }

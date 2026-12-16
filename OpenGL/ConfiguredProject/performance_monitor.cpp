@@ -97,7 +97,6 @@ void PerformanceMonitor::Render(
 
     ImGui::Text("Lighting Model:");
 
-    // Previous shader
     if (ImGui::ArrowButton("##PreviousShader", ImGuiDir_Left))
     {
         m_selectedShader--;
@@ -113,7 +112,6 @@ void PerformanceMonitor::Render(
 
     ImGui::SameLine();
 
-    // Next shader
     if (ImGui::ArrowButton("##NextShader", ImGuiDir_Right))
     {
         m_selectedShader++;
@@ -121,6 +119,15 @@ void PerformanceMonitor::Render(
         if (m_selectedShader >= shaderCount)
             m_selectedShader = 0;
     }
+
+    //ImGui::End();
+
+    // Sun / time of day
+    ImGui::Separator();
+
+    ImGui::Text("Sun (Time of Day)");
+
+    ImGui::SliderFloat("Light Height", &m_lightHeight, -3.0f, 10.0f);
 
     ImGui::End();
 
@@ -154,6 +161,11 @@ void PerformanceMonitor::Render(
 int PerformanceMonitor::GetSelectedShaderIndex() const
 {
     return m_selectedShader;
+}
+
+float PerformanceMonitor::GetLightHeight() const
+{
+    return m_lightHeight;
 }
 
 

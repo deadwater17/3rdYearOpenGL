@@ -7,7 +7,9 @@
 
 static const float TEXTURE_TILE = 2.0f;
 
-Floor::Floor(const std::string& diffusePath, const std::string& specularPath,
+Floor::Floor(const std::string& armPath,
+	const std::string& diffPath,
+	const std::string& norPath,
 	const glm::vec3& position, float width, float depth)
 	: m_position(position)
 {
@@ -30,9 +32,12 @@ Floor::Floor(const std::string& diffusePath, const std::string& specularPath,
 									0, 2, 3 };
 
 	std::vector<Texture> textures;
-	textures.reserve(2);
-	textures.push_back(Texture(diffusePath, "diffuse"));
-	textures.push_back(Texture(specularPath, "specular"));
+	textures.reserve(3);
+
+	textures.push_back(Texture(diffPath, "diffuse"));
+	textures.push_back(Texture(armPath, "arm"));
+	textures.push_back(Texture(norPath, "normal"));
+
 
 	m_mesh = std::make_shared<Mesh>(vertices, indices, textures);
 }

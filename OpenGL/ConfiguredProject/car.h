@@ -13,7 +13,8 @@ class Car
 {
 public:
 	Car(const std::string& modelPath, const std::string& mtlPath,
-		const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath);
+		const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath,
+		const glm::vec3& position);
 	~Car();
 
 	void setPosition(const glm::vec3& p) { m_position = p; }

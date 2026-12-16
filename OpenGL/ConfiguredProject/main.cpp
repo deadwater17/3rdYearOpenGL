@@ -12,6 +12,7 @@
 #include "EBO.h"
 #include "shader.h"
 #include "texture.h"
+#include "shadow_map.h" 
 
 #include "camera.h"
 #include "table.h"
@@ -203,6 +204,9 @@ int main()
 	Shader blinnPhongShader("default.vert", "Blinn_Phong.frag");
 	Shader disneyShader("default.vert", "Disney_Principled.frag");
 	Shader cookTorranceShader("default.vert", "Cook_Torrance.frag");
+	Shader shadowDepthShader("shadow_depth.vert","shadow_depth.frag");
+
+	ShadowMap shadowMap;
 
 	Shader* shaderPrograms[] =
 	{
@@ -212,47 +216,133 @@ int main()
 		&cookTorranceShader
 	};
 
-	int selectedShader = performanceMonitor.GetSelectedShaderIndex();
+	const char* shaderNames[] =
+	{
+		"Default",
+		"Blinn-Phong",
+		"Disney Principled",
+		"Cook-Torrance"
+	};
 
-	Shader& shaderProgram = *shaderPrograms[selectedShader];
+	int activeShader = -1;
 
-	shaderProgram.Activate();
+	float sunHeight = performanceMonitor.GetLightHeight();
 
-	//Shader shaderProgram("default.vert", shader[1]);
+	glm::vec3 sunDirection(0.0f, sunHeight, -0.5f);    // points TOWARDS the sun
+	glm::vec3 sunRadiance(3.0f, 2.8f, 2.5f);
+	glm::vec3 ambientLight(0.15f, 0.15f, 0.18f);
 
 	// Shader for light cube
-	Light light(glm::vec3(0.5f, 0.5f, 0.5f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
+	Light light(glm::vec3(0.0f, sunHeight, -0.5f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
 
-	glm::vec3 objectPos = glm::vec3(0.0f, 0.0f, 0.0f);
-	glm::mat4 objectModel = glm::mat4(1.0f);
-	objectModel = glm::translate(objectModel, objectPos);
+	auto setFrameUniforms = [&](Shader& s)
+		{
+			s.Activate();
 
-	//shaderProgram.Activate(); // Can delete
-	glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
-	light.applyTo(shaderProgram);
+			light.applyTo(s);
+
+			auto loc = [&](const char* n)
+				{
+					return glGetUniformLocation(s.id, n);
+				};
+
+			glUniform1f(loc("lightIntensity"), 2.0f);
+
+			glUniform3f(
+				loc("ambientColor"),
+				ambientLight.x,
+				ambientLight.y,
+				ambientLight.z
+			);
+
+			glUniform1f(loc("exposure"), 1.0f);
+
+			glUniform1i(loc("shadowCubemap"), 5);
+
+			glUniform1f(loc("farPlane"), 25.0f);
+
+			glUniform1i(loc("useTexture"), 1);
+
+			glUniform3f(
+				loc("baseColor"),
+				0.8f, 0.8f, 0.8f
+			);
+
+			glUniform1f(loc("specStrength"), 0.5f);
+			glUniform1f(loc("specular"), 0.5f);
+		};
+
+	const float nearPlane = 0.1f;
+	const float farPlane = 25.0f;
+
+	glm::mat4 shadowProjection = glm::perspective(
+		glm::radians(90.0f),
+		1.0f,
+		nearPlane,
+		farPlane
+	);
+	glm::mat4 shadowTransforms[6];
+	auto updateShadowMatrices = [&](const glm::vec3& lightPos)
+		{
+			glm::vec3 directions[6] =
+			{
+				glm::vec3(1.0f,  0.0f,  0.0f),
+				glm::vec3(-1.0f,  0.0f,  0.0f),
+				glm::vec3(0.0f,  1.0f,  0.0f),
+				glm::vec3(0.0f, -1.0f,  0.0f),
+				glm::vec3(0.0f,  0.0f,  1.0f),
+				glm::vec3(0.0f,  0.0f, -1.0f)
+			};
+
+			glm::vec3 ups[6] =
+			{
+				glm::vec3(0.0f, -1.0f,  0.0f),
+				glm::vec3(0.0f, -1.0f,  0.0f),
+				glm::vec3(0.0f,  0.0f,  1.0f),
+				glm::vec3(0.0f,  0.0f, -1.0f),
+				glm::vec3(0.0f, -1.0f,  0.0f),
+				glm::vec3(0.0f, -1.0f,  0.0f)
+			};
+
+			for (int i = 0; i < 6; i++)
+			{
+				glm::mat4 view = glm::lookAt(
+					lightPos,
+					lightPos + directions[i],
+					ups[i]
+				);
+
+				shadowTransforms[i] =
+					shadowProjection * view;
+			}
+		};
 
 	Table table("resource/models/table.obj", "resource/png/WoodSeemles.jpg", "resource/png/WoodSeemles.jpg");
 
 	// Creates camera object
-	Camera camera(width, height, glm::vec3(-3.0f,2.0f,-3.0f));
+	Camera camera(width, height, glm::vec3(0.04f,1.0f,-2.7f));
 
-	Skybox skybox("resource/hdr/autumn_sky.hdr");
+	//Skybox skybox("resource/hdr/autumn_sky.hdr");
 
-	Floor floor("resource/png/concrete_diffuse.png",
-		"resource/png/concrete.png",
+	Floor floor("resource/png/garage_floor_arm_2k.png",
+		"resource/png/garage_floor_diff_2k.png",
+		"resource/png/garage_floor_nor_gl_2k.png",
 		glm::vec3(0.0f, 0.0f, 0.0f), 4.5f, 6.0f);
 
+
 	Garage garage(
-		{ "resource/png/garage_wall.png",    "resource/png/garage_wall_specular.png" },
-		{ "resource/png/garage_ceiling.png", "resource/png/garage_ceiling_specular.png" },
-		{ "resource/png/garage_door.png",    "resource/png/garage_door_specular.png" }
+	{	"resource/png/red_brick_03_diff_2k.png", "resource/png/red_brick_03_arm_2k.png", "resource/png/red_brick_03_nor_gl_2k.png"},
+	{ "resource/png/grey_plaster_02_diff_2k.png", "resource/png/grey_plaster_02_arm_2k.png", "resource/png/grey_plaster_02_nor_gl_2k.png"},
+	{ "resource/png/wooden_garage_door_diff_2k.png", "resource/png/wooden_garage_door_arm_2k.png", "resource/png/wooden_garage_door_nor_gl_2k.png"	}
 	);
+
 
 	Car car("resource/models/r8.obj", 
 		"resource/mtl/r8.mtl", 
 		"resource/png/r8_Aluminum.jpg", 
 		"resource/png/r8_grille.jpg", 
-		"resource/png/r8_trim.jpg");
+		"resource/png/r8_trim.jpg",
+		glm::vec3(-0.5f, 0.0f, -0.6f));
 
 	Shelf shelf("resource/models/shelf.obj", 
 		"resource/png/shelf_wood.jpg", 
@@ -296,13 +386,90 @@ int main()
 
 		// Updates and exports the camera matrix to the Vertex Shader
 		camera.updateMatrix(45.0f, 0.1f, 100.0f);
-
-		shaderProgram.Activate();
-		glUniformMatrix4fv(glGetUniformLocation(shaderProgram.id, "model"), 1, GL_FALSE, glm::value_ptr(objectModel));
 		
-		skybox.draw(camera.view, camera.projection);
+		const int selected = performanceMonitor.GetSelectedShaderIndex();
+		Shader& shaderProgram = *shaderPrograms[selected];
+
+		if (selected != activeShader)
+		{
+			activeShader = selected;
+			performanceData.SetLightingModel(shaderNames[selected]);   // CSV label follows the shader
+			std::cout << "Lighting model: " << shaderNames[selected] << std::endl;
+		}
+
+		// Get sunlight height from Performance Monitor
+		float sunHeight = performanceMonitor.GetLightHeight();
+
+		light.setPosition(glm::vec3(
+			0.0f,
+			performanceMonitor.GetLightHeight(),
+			5.0f
+		));
+		// Save the normal camera matrix
+		glm::mat4 originalCameraMatrix = camera.cameraMatrix;
+
+		// Get the current light position
+		glm::vec3 lightPos = light.position();
+
+		// Update the six shadow matrices
+		updateShadowMatrices(lightPos);
+
+		// Activate shadow shader
+		shadowDepthShader.Activate();
+
+		glUniform3f(
+			glGetUniformLocation(shadowDepthShader.id, "lightPos"),
+			lightPos.x,
+			lightPos.y,
+			lightPos.z
+		);
+
+		glUniform1f(
+			glGetUniformLocation(shadowDepthShader.id, "farPlane"),
+			farPlane
+		);
+
+		// Render shadow cubemap
+		glViewport(
+			0, 0,
+			ShadowMap::SHADOW_WIDTH,
+			ShadowMap::SHADOW_HEIGHT
+		);
+
+		for (int i = 0; i < 6; i++)
+		{
+			shadowMap.BindFace(i);
+
+			glClear(GL_DEPTH_BUFFER_BIT);
+
+			// Temporarily use the light's camera matrix
+			camera.cameraMatrix = shadowTransforms[i];
+
+			// Render all scene geometry
+			garage.draw(shadowDepthShader, camera);
+			floor.draw(shadowDepthShader, camera);
+			table.draw(shadowDepthShader, camera);
+			car.draw(shadowDepthShader, camera);
+			shelf.draw(shadowDepthShader, camera);
+			cbb.draw(shadowDepthShader, camera);
+		}
+
+		// Restore normal framebuffer and camera
+		shadowMap.Unbind();
+
+		camera.cameraMatrix = originalCameraMatrix;
+
+		glViewport(0, 0, width, height);
+
+		// Bind cubemap for the normal rendering pass
+		shadowMap.BindForReading(5);
+
+		setFrameUniforms(shaderProgram);
+		
 
 		light.draw(camera);
+		
+		//skybox.draw(camera.view, camera.projection);
 
 		garage.draw(shaderProgram, camera);
 

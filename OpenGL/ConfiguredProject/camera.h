@@ -17,7 +17,7 @@ class Camera
 {
 public:
 	glm::vec3 Position;
-	glm::vec3 Orientation = glm::vec3(0.615084f, -0.460887f, 0.639724f);
+	glm::vec3 Orientation = glm::vec3(-0.01527f, 0.000967882f, 0.999876f);
 	glm::vec3 Up = glm::vec3(0.0f, 1.0f, 0.0f);
 	glm::mat4 cameraMatrix = glm::mat4(1.0f);
 

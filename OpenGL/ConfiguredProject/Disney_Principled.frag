@@ -11,8 +11,6 @@ uniform sampler2D diffuse0;
 uniform sampler2D specular0;
 
 uniform vec3  camPos;
-uniform vec3  sunDir;
-uniform vec3  sunColor;
 uniform vec3  lightPos;
 uniform vec4  lightColor;
 uniform float lightIntensity;
@@ -31,9 +29,38 @@ uniform float sheenTint;
 uniform float clearcoat;
 uniform float clearcoatGloss;
 
+uniform int  untextured;
+uniform vec3 materialColor;
+
 const float PI = 3.14159265359;
 
-float shadowFactor(vec3 worldPos) { return 1.0; }
+uniform samplerCube shadowCubemap;
+uniform float farPlane;
+
+float shadowFactor(vec3 worldPos, vec3 normal)
+{
+    vec3 fragToLight = worldPos - lightPos;
+
+    // Distance from light to current fragment
+    float currentDepth = length(fragToLight);
+
+    // Distance stored in depth cubemap
+    float closestDepth =
+        texture(shadowCubemap, fragToLight).r * farPlane;
+
+    // Reduce shadow acne
+    vec3 lightDir = normalize(lightPos - worldPos);
+
+    float bias = max(
+        0.05 * (1.0 - max(dot(normalize(normal), lightDir), 0.0)),
+        0.005
+    );
+
+    // 1 = blocked, 0 = illuminated
+    return currentDepth - bias > closestDepth
+        ? 1.0
+        : 0.0;
+}
 
 float sqr(float x) { return x * x; }
 
@@ -113,21 +140,27 @@ vec3 shade(vec3 N, vec3 V, vec3 L, vec3 radiance, vec3 Cdlin)
 
 void main()
 {
-	vec3 Cdlin = useTexture ? pow(texture(diffuse0, texCoord).rgb, vec3(2.2)) : baseColor;
+	vec3 Cdlin = (untextured == 1) ? materialColor
+            : (useTexture ? pow(texture(diffuse0, texCoord).rgb, vec3(2.2)) : baseColor);
 
 	vec3 N = normalize(Normal);
 	vec3 V = normalize(camPos - crntPos);
 
-	// Same crude ambient as Cook-Torrance so the comparison isolates the BRDF
 	vec3 F0 = mix(vec3(0.04), Cdlin, metallic);
+	
 	vec3 Lo = ambientColor * (Cdlin * (1.0 - metallic) + F0 * (1.0 - roughness));
 
-	Lo += shade(N, V, normalize(sunDir), sunColor, Cdlin) * shadowFactor(crntPos);
-
 	vec3 toLight = lightPos - crntPos;
+
 	float d2 = max(dot(toLight, toLight), 0.01);
+
 	vec3 radiance = lightColor.rgb * lightIntensity / d2;
-	Lo += shade(N, V, normalize(toLight), radiance, Cdlin);
+
+	float shadow = shadowFactor(crntPos, N);
+
+	float visibility = 1.0 - shadow;
+
+	Lo += shade( N, V, normalize(toLight), radiance, Cdlin) * visibility;
 
 	vec3 c = vec3(1.0) - exp(-Lo * exposure);
 	c = pow(c, vec3(1.0 / 2.2));
