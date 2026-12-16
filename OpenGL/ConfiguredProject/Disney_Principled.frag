@@ -37,6 +37,18 @@ const float PI = 3.14159265359;
 uniform samplerCube shadowCubemap;
 uniform float farPlane;
 
+uniform samplerCube envMap;
+uniform float envStrength;
+
+vec3 envReflection(vec3 N, vec3 V, vec3 F0, float rough)
+{
+    float lod = rough * float(textureQueryLevels(envMap) - 1); // rougher = blurrier
+    vec3 env = textureLod(envMap, reflect(-V, N), lod).rgb;
+    float NdotV = max(dot(N, V), 0.0);
+    vec3 F = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
+    return env * F * envStrength;
+}
+
 float shadowFactor(vec3 worldPos, vec3 normal)
 {
     vec3 fragToLight = worldPos - lightPos;
@@ -161,6 +173,8 @@ void main()
 	float visibility = 1.0 - shadow;
 
 	Lo += shade( N, V, normalize(toLight), radiance, Cdlin) * visibility;
+
+	Lo += envReflection(N, V, F0, roughness) + 0.25 * clearcoat * envReflection(N, V, vec3(0.04), 0.0);
 
 	vec3 c = vec3(1.0) - exp(-Lo * exposure);
 	c = pow(c, vec3(1.0 / 2.2));

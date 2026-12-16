@@ -27,19 +27,17 @@ struct Model
 
     void draw(Shader& shader);
 
-    // The car is made of several materials (aluminium, grille, trim ...). A Part is the block
-    // of triangles that use one material, so each block can be drawn with its own texture.
     struct Part
     {
-        std::string name;         // material name from the .mtl, e.g. "aluminium"
-        std::string diffuseMap;   // texture file named in the .mtl (map_Kd), "" if none
-        glm::vec3 diffuse;        // diffuse colour from the .mtl (Kd)
-        GLint first;              // first vertex of this block
-        GLsizei count;            // how many vertices are in it
+        std::string name;         
+        std::string diffuseMap;   
+        glm::vec3 diffuse;        
+        GLint first;              
+        GLsizei count;           
     };
 
     const std::vector<Part>& parts() const { return m_parts; }
-    void drawPart(size_t _index);     // draws only one material's triangles
+    void drawPart(size_t _index);    
 
 private:
     struct Vertex
@@ -56,7 +54,7 @@ private:
         Vertex a;
         Vertex b;
         Vertex c;
-        int material = 0;     // which "usemtl" name this triangle uses
+        int material = 0;   
     };
 
     std::vector<Face> m_faces;
@@ -68,14 +66,13 @@ private:
     // What one material in the .mtl file says
     struct MtlInfo
     {
-        std::string map;                    // map_Kd texture file ("" = none)
-        glm::vec3 kd = glm::vec3(0.8f);     // Kd diffuse colour
+        std::string map;                  
+        glm::vec3 kd = glm::vec3(0.8f);    
     };
 
-    // THE MTL PARSER: reads one .mtl file and fills 'out' with name -> MtlInfo
+    // Reads one .mtl file and fills 'out' with name -> MtlInfo
     void loadMtl(const std::string& _path, std::map<std::string, MtlInfo>& _out);
 
-    // Puts tokens[from] ... back together as one string (names can contain spaces)
     std::string join_tokens(const std::vector<std::string>& _tokens, size_t _from);
 
     void split_string_whitespace(const std::string& _input,
@@ -112,8 +109,6 @@ inline Model::Model(const std::string& _path, const std::string& _mtlPath)
         throw std::runtime_error("Failed to open model [" + _path + "]");
     }
 
-    // OBJ indices are 1-based; negative ones count back from the end of the list.
-    // Returns -1 for an empty field (e.g. the middle of "5//9"); throws for a genuinely bad index.
     auto resolve = [&](const std::string& s, size_t count) -> long
         {
             if (s.empty()) return -1;

@@ -69,6 +69,19 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 Car::~Car()
 {}
 
+struct Surface { float roughness, metallic, clearcoat; };
+
+static Surface surfaceFor(const std::string& n)
+{
+	if (containsWord(n, "alumin")) return { 0.30f, 1.0f, 0.0f };
+	if (containsWord(n, "grille")) return { 0.50f, 1.0f, 0.0f };
+	if (containsWord(n, "trim"))   return { 0.60f, 0.0f, 0.0f };
+	if (containsWord(n, "tire") || containsWord(n, "tyre") || containsWord(n, "rubber"))
+		return { 0.90f, 0.0f, 0.0f };
+	if (containsWord(n, "glass"))  return { 0.05f, 0.0f, 0.0f };
+	return { 0.35f, 0.0f, 1.0f }; 
+}
+
 void Car::draw(Shader& shader, Camera& camera)
 {
 	shader.Activate();
@@ -111,8 +124,16 @@ void Car::draw(Shader& shader, Camera& camera)
 		}
 
 		glActiveTexture(GL_TEXTURE0 + 1);
-		if (tex) tex->bind();
-		else     glBindTexture(GL_TEXTURE_2D, 0);
+		if 
+			(tex) tex->bind();
+		else     
+			glBindTexture(GL_TEXTURE_2D, 0);
+
+		const Surface s = surfaceFor(parts[i].name);
+		glUniform1f(glGetUniformLocation(shader.id, "roughness"), s.roughness);
+		glUniform1f(glGetUniformLocation(shader.id, "metallic"), s.metallic);
+		glUniform1f(glGetUniformLocation(shader.id, "clearcoat"), s.clearcoat);
+
 
 		m_model.drawPart(i);
 	}

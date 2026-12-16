@@ -1,49 +1,38 @@
 Timestamp (s),Lighting Model,FPS,Frame Time (ms),GPU Utilisation (%),GPU Memory Utilisation (%)
-1.003,Default,60.165,0.584,5,1
-2.003,Default,60.038,0.595,5,1
-3.003,Default,59.996,0.614,5,3
-4.003,Default,59.958,0.609,5,3
-5.003,Default,60.057,0.570,5,3
-6.019,Default,59.972,0.540,5,3
-7.036,Default,59.988,0.482,5,3
-8.053,Default,59.990,0.485,5,3
-9.053,Default,59.995,0.623,5,3
-10.069,Default,60.017,0.502,5,2
-11.070,Default,59.965,0.744,5,2
-12.070,Default,59.988,0.853,5,2
-13.086,Default,59.975,0.478,5,2
-14.087,Default,59.983,0.638,5,2
-15.087,Default,59.876,0.936,5,3
-16.104,Default,60.019,0.605,5,2
-17.119,Default,60.227,0.510,5,2
-18.120,Default,60.015,0.966,5,2
-19.136,Default,59.954,0.560,5,2
-20.137,Default,60.042,0.774,5,3
-21.153,Default,60.008,0.558,9,18
-22.804,Default,7.491,0.573,3,1
-23.820,Default,60.073,0.719,6,3
-24.820,Default,59.954,0.794,6,3
-25.837,Default,59.968,0.673,6,3
-26.853,Default,59.975,0.581,6,3
-27.870,Default,59.839,0.593,6,3
-28.871,Default,60.170,1.220,6,3
-29.886,Blinn-Phong,59.941,0.503,7,3
-30.887,Blinn-Phong,59.890,0.646,6,3
-31.887,Blinn-Phong,60.144,0.765,6,3
-32.887,Blinn-Phong,59.871,0.605,6,3
-33.903,Blinn-Phong,59.999,0.502,6,3
-34.903,Blinn-Phong,60.015,0.671,6,3
-35.920,Blinn-Phong,59.995,0.497,6,3
-36.920,Blinn-Phong,59.972,0.569,6,3
-37.920,Blinn-Phong,59.883,0.571,6,3
-38.936,Blinn-Phong,59.936,0.593,6,3
-39.936,Blinn-Phong,60.117,0.590,6,3
-40.953,Blinn-Phong,60.126,0.610,7,4
-41.953,Blinn-Phong,60.020,0.690,6,3
-42.954,Blinn-Phong,59.896,0.724,6,3
-43.970,Blinn-Phong,59.916,0.599,6,3
-44.987,Blinn-Phong,60.005,0.721,6,3
-46.003,Blinn-Phong,60.185,0.660,6,3
-47.020,Blinn-Phong,59.965,0.529,5,3
-48.020,Blinn-Phong,59.998,0.578,6,3
-49.036,Blinn-Phong,59.974,0.505,6,3
+1.013,Default,65.449,2.118,26,2
+2.013,Default,59.969,1.773,4,1
+3.013,Default,63.716,2.000,3,2
+4.029,Blinn-Phong,59.952,2.045,6,3
+5.046,Blinn-Phong,60.089,2.074,6,3
+6.062,Blinn-Phong,59.951,1.851,5,3
+7.063,Blinn-Phong,59.941,1.913,6,3
+8.079,Disney Principled,60.180,2.047,6,3
+9.079,Disney Principled,59.813,2.024,6,3
+10.096,Disney Principled,60.109,1.972,6,3
+11.096,Disney Principled,60.047,2.042,6,3
+12.096,Disney Principled,59.947,2.083,6,3
+13.113,Disney Principled,59.859,1.919,6,3
+14.130,Disney Principled,59.876,2.025,6,3
+15.146,Disney Principled,60.028,2.105,6,3
+16.163,Disney Principled,60.090,2.074,6,3
+17.179,Disney Principled,59.970,1.933,6,3
+18.180,Disney Principled,59.996,2.204,6,3
+19.196,Disney Principled,59.918,1.829,6,3
+20.196,Disney Principled,60.076,2.265,6,3
+21.213,Disney Principled,60.032,2.056,6,3
+22.213,Disney Principled,60.106,2.041,5,3
+23.230,Disney Principled,60.064,1.885,5,3
+24.230,Disney Principled,60.174,2.708,6,3
+25.246,Disney Principled,59.850,1.945,16,27
+26.262,Cook-Torrance,59.418,1.814,6,3
+27.279,Cook-Torrance,60.030,1.713,5,3
+28.281,Cook-Torrance,59.933,3.174,6,3
+29.296,Blinn-Phong,60.002,1.677,5,3
+30.313,Blinn-Phong,59.986,1.815,6,3
+31.329,Blinn-Phong,60.004,1.696,6,3
+32.346,Blinn-Phong,59.873,1.669,5,3
+33.346,Blinn-Phong,59.858,1.817,6,3
+34.362,Blinn-Phong,59.955,1.671,5,3
+35.363,Blinn-Phong,59.960,1.981,6,3
+36.363,Blinn-Phong,59.944,1.990,5,3
+37.380,Blinn-Phong,59.992,2.717,5,3

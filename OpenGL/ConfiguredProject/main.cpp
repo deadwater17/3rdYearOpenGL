@@ -256,20 +256,21 @@ int main()
 			);
 
 			glUniform1f(loc("exposure"), 1.0f);
-
 			glUniform1i(loc("shadowCubemap"), 5);
-
 			glUniform1f(loc("farPlane"), 25.0f);
-
 			glUniform1i(loc("useTexture"), 1);
-
-			glUniform3f(
-				loc("baseColor"),
-				0.8f, 0.8f, 0.8f
-			);
-
+			glUniform3f(loc("baseColor"), 0.8f, 0.8f, 0.8f);
 			glUniform1f(loc("specStrength"), 0.5f);
 			glUniform1f(loc("specular"), 0.5f);
+
+			glUniform1f(loc("roughness"), 0.8f);
+			glUniform1f(loc("metallic"), 0.0f);
+			glUniform1f(loc("clearcoat"), 0.0f);
+			glUniform1f(loc("clearcoatGloss"), 1.0f);
+			glUniform1i(loc("blinnNormalised"), 1);
+			glUniform1i(loc("envMap"), 6);
+			glUniform1f(loc("envStrength"),
+				glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS ? 0.0f : 1.0f);
 		};
 
 	const float nearPlane = 0.1f;
@@ -475,13 +476,13 @@ int main()
 
 		floor.draw(shaderProgram, camera);
 		
-		table.draw(shaderProgram, camera);
-
 		car.draw(shaderProgram, camera);
-
-		shelf.draw(shaderProgram, camera);
 		
-		cbb.draw(shaderProgram, camera);
+		//table.draw(shaderProgram, camera);
+
+		//shelf.draw(shaderProgram, camera);
+		
+		//cbb.draw(shaderProgram, camera);
 
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
