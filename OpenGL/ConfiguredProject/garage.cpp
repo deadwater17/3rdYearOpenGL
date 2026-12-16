@@ -91,8 +91,8 @@ void Garage::addQuad(
     // Load the three material textures
     std::vector<Texture> textures;
 
-    textures.emplace_back(maps.arm, "arm");
     textures.emplace_back(maps.diffuse, "diffuse");
+    textures.emplace_back(maps.arm, "arm");
     textures.emplace_back(maps.normal, "normal");
 
     // Create mesh

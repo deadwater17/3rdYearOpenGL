@@ -3,38 +3,51 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <map>
 
 #include "shader.h"
 #include "model.h"
 #include "texture.h"
 #include "camera.h"
 
+struct CarMaterialTextures
+{
+    std::string diffusePath;
+    std::string normalPath; 
+};
+
 class Car
 {
 public:
-	Car(const std::string& modelPath, const std::string& mtlPath,
-		const std::string& aluminiumPath, const std::string& grillePath, const std::string& trimPath,
-		const glm::vec3& position);
-	~Car();
+    Car(
+        const std::string& modelPath,
+        const std::string& mtlPath,
+        const std::map<std::string, CarMaterialTextures>& materials,
+        const glm::vec3& position
+    );
 
-	void setPosition(const glm::vec3& p) { m_position = p; }
-	void setRotation(const glm::vec3& degrees) { m_rotation = degrees; }
-	void setScale(const glm::vec3& s) { m_scale = s; }
+    ~Car();
 
-	void draw(Shader& shader, Camera& camera);
+    void setPosition(const glm::vec3& p) { m_position = p; }
+    void setRotation(const glm::vec3& degrees) { m_rotation = degrees; }
+    void setScale(const glm::vec3& s) { m_scale = s; }
+
+    void draw(Shader& shader, Camera& camera);
 
 private:
-	// Keep this order the same as the constructor's initializer list
-	glm::vec3 m_position;
-	glm::vec3 m_rotation;      // degrees
-	glm::vec3 m_scale;
-	float m_fit;
-	Model m_model;
+    struct MaterialTextures
+    {
+        std::shared_ptr<Texture> diffuse;
+        std::shared_ptr<Texture> normal;
+    };
 
-	std::shared_ptr<Texture> m_aluminium;
-	std::shared_ptr<Texture> m_grille;
-	std::shared_ptr<Texture> m_trim;
+    glm::vec3 m_position;
+    glm::vec3 m_rotation;
+    glm::vec3 m_scale;
 
-	// Empty = that material has no texture, so it is drawn in its .mtl colour.
-	std::vector<std::shared_ptr<Texture>> m_partTextures;
+    float m_fit;
+
+    Model m_model;
+
+    std::map<std::string, MaterialTextures> m_materialTextures;
 };

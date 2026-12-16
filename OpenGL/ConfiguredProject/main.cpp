@@ -198,6 +198,9 @@ int main()
 	else
 		std::cout << "GPU monitoring connected to: " << gpuUtil.GetGPUName() << std::endl;
 
+	// Editable Variables
+	float ambientStrength = 0.05f;
+
 
 	// Shader Initialisation
 	Shader defaultShader("default.vert", "default.frag");
@@ -230,7 +233,7 @@ int main()
 
 	glm::vec3 sunDirection(0.0f, sunHeight, -0.5f);    // points TOWARDS the sun
 	glm::vec3 sunRadiance(3.0f, 2.8f, 2.5f);
-	glm::vec3 ambientLight(0.15f, 0.15f, 0.18f);
+	glm::vec3 ambientLight(ambientStrength);
 
 	// Shader for light cube
 	Light light(glm::vec3(0.0f, sunHeight, -0.5f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -331,18 +334,80 @@ int main()
 
 
 	Garage garage(
-	{	"resource/png/red_brick_03_diff_2k.png", "resource/png/red_brick_03_arm_2k.png", "resource/png/red_brick_03_nor_gl_2k.png"},
-	{ "resource/png/grey_plaster_02_diff_2k.png", "resource/png/grey_plaster_02_arm_2k.png", "resource/png/grey_plaster_02_nor_gl_2k.png"},
-	{ "resource/png/wooden_garage_door_diff_2k.png", "resource/png/wooden_garage_door_arm_2k.png", "resource/png/wooden_garage_door_nor_gl_2k.png"	}
+	{
+		"resource/png/red_brick_03_diff_2k.png",
+		"resource/png/red_brick_03_arm_2k.png",
+		"resource/png/red_brick_03_nor_gl_2k.png"
+	},
+	{
+		"resource/png/grey_plaster_02_diff_2k.png",
+		"resource/png/grey_plaster_02_arm_2k.png",
+		"resource/png/grey_plaster_02_nor_gl_2k.png"
+	},
+	{
+		"resource/png/wooden_garage_door_diff_2k.png",
+		"resource/png/wooden_garage_door_arm_2k.png",
+		"resource/png/wooden_garage_door_nor_gl_2k.png"
+	}
 	);
 
 
-	Car car("resource/models/r8.obj", 
-		"resource/mtl/r8.mtl", 
-		"resource/png/r8_Aluminum.jpg", 
-		"resource/png/r8_grille.jpg", 
-		"resource/png/r8_trim.jpg",
-		glm::vec3(-0.5f, 0.0f, -0.6f));
+	std::map<std::string, CarMaterialTextures> carMaterials =
+	{
+		{
+			"leather",
+			{"resource/png/executive-sedan-leather.jpg", "resource/png/executive-sedan-leather_normal.jpg"}
+		},
+		{
+			"perf",
+			{"resource/png/executive-sedan-perf.jpg", "resource/png/executive-sedan-perf_normal.jpg"}
+		},
+		{
+			"plastic",
+			{"resource/png/executive-sedan-plastic.jpg", "resource/png/executive-sedan-plastic_normal.jpg"}
+		},
+		{
+			"rubber",
+			{"resource/png/executive-sedan-rubber.jpg", "resource/png/executive-sedan-rubber_normal.jpg"}
+		},
+		{
+			"side",
+			{"resource/png/executive-sedan-side.jpg", "resource/png/executive-sedan-side_normal.jpg"
+			}
+		},
+		{
+			"treadRoad",
+			{"resource/png/executive-sedan-treadRoad.jpg", "resource/png/executive-sedan-treadRoad_normal.jpg"}
+		},
+		{
+			"trim",
+			{"resource/png/executive-sedan-trim.jpg", "resource/png/executive-sedan-trim_normal.jpg"}
+		},
+		{
+			"wood",
+			{"resource/png/executive-sedan-wood.jpg", "resource/png/executive-sedan-wood_normal.jpg"}
+		},
+
+		{
+			"screens",
+			{"resource/png/executive-sedan-screens.jpg",""}
+		},
+		{
+			"plates",
+			{"resource/png/executive-sedan-plates.jpg",	""}
+		},
+		{
+			"sq",
+			{"resource/png/executive-sedan-sq.png",	""}
+		}
+	};
+
+	Car car(
+		"resource/models/executive-sedan.obj",
+		"resource/mtl/executive-sedan.mtl",
+		carMaterials,
+		glm::vec3(-0.5f, 0.0f, -0.6f)
+	);
 
 	Shelf shelf("resource/models/shelf.obj", 
 		"resource/png/shelf_wood.jpg", 
@@ -466,7 +531,6 @@ int main()
 
 		setFrameUniforms(shaderProgram);
 		
-
 		light.draw(camera);
 		
 		//skybox.draw(camera.view, camera.projection);
@@ -475,13 +539,13 @@ int main()
 
 		floor.draw(shaderProgram, camera);
 		
-		table.draw(shaderProgram, camera);
-
 		car.draw(shaderProgram, camera);
 
-		shelf.draw(shaderProgram, camera);
+		//table.draw(shaderProgram, camera);
+
+		//shelf.draw(shaderProgram, camera);
 		
-		cbb.draw(shaderProgram, camera);
+		//cbb.draw(shaderProgram, camera);
 
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
