@@ -16,9 +16,9 @@ class Garage
 public:
     static constexpr float HALF_WIDTH = 2.25f;
     static constexpr float HALF_DEPTH = 3.0f;
-    static constexpr float HEIGHT = 2.5f;
+    static constexpr float HEIGHT = 2.0f;
     static constexpr float DOOR_HALF_WIDTH = 1.5f;
-    static constexpr float DOOR_HEIGHT = 2.0f;
+    static constexpr float DOOR_HEIGHT = 1.75f;
 
     struct Maps
     {
