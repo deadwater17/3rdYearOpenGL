@@ -16,9 +16,11 @@ public:
 	Skybox(const Skybox&) = delete;
 	Skybox& operator=(const Skybox&) = delete;
 
-	void draw(const glm::mat4& view, const glm::mat4& projection);
+	void draw(const glm::mat4& view, const glm::mat4& projection, bool linear = false);
+	
+	float exposure = 0.5f;
 
-	float exposure = 1.0f;
+	GLuint getCubemap() const { return cubemap; }
 
 private:
 	GLuint LoadHDR(const std::string& path);

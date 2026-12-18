@@ -1,0 +1,44 @@
+# File produced by Open Asset Import Library (http://www.assimp.sf.net)
+# (assimp v6.0.0)
+
+newmtl paint
+Kd 0.806952238 0.23455058 0.0423114114
+Ke 0 0 0
+d 1
+Ns 22.4999924
+illum 2
+
+newmtl hardware
+Kd 0.0761853829 0.0886555836 0.0998987257
+Ke 0 0 0
+d 1
+Ns 22.4999924
+illum 2
+
+newmtl base
+Kd 0.0273208916 0.0307134446 0.0343398079
+Ke 0 0 0
+d 1
+Ns 22.4999924
+illum 2
+
+newmtl shell
+Kd 0.462076992 0.0612460524 0.02842604
+Ke 0 0 0
+d 1
+Ns 22.4999924
+illum 2
+
+newmtl mirror
+Kd 0.396755219 0.428690493 0.456411034
+Ke 0 0 0
+d 1
+Ns 22.4999924
+illum 2
+
+newmtl $Material_5
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+

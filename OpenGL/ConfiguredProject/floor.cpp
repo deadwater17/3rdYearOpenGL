@@ -46,10 +46,20 @@ void Floor::draw(Shader& shader, Camera& camera)
 {
 	shader.Activate();
 
-	// The floor sets its own model matrix, so it no longer depends on what the
-	// table or car left in the shared "model" uniform
+	glUniformMatrix4fv(glGetUniformLocation(shader.id, "camMatrix"), 1, GL_FALSE, glm::value_ptr(camera.cameraMatrix));
+
 	glm::mat4 model = glm::translate(glm::mat4(1.0f), m_position);
 	glUniformMatrix4fv(glGetUniformLocation(shader.id, "model"), 1, GL_FALSE, glm::value_ptr(model));
+
+	glUniform1f(
+		glGetUniformLocation(shader.id, "environmentDiffuseStrength"),
+		envDiffStrength
+	);
+
+	glUniform1f(
+		glGetUniformLocation(shader.id, "environmentReflectionStrength"),
+		envReflStrength
+	);
 
 	m_mesh->draw(shader, camera);
 }

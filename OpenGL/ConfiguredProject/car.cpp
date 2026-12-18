@@ -39,7 +39,7 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 	, const glm::vec3& position)
 	: m_position(position),
 	m_rotation(0.0f),
-	m_scale(0.6f),
+	m_scale(0.8f),
 	m_fit(0.001f),
 	m_model(requireFile(modelPath), requireFile(mtlPath))
 {
@@ -69,22 +69,28 @@ Car::Car(const std::string& modelPath, const std::string& mtlPath,
 Car::~Car()
 {}
 
-struct Surface { float roughness, metallic, clearcoat; };
+struct Surface { 
+	float roughness, metallic, clearcoat; 
+	float subsurface, sheen, sheenTint, specularTint;
+};
 
 static Surface surfaceFor(const std::string& n)
 {
-	if (containsWord(n, "alumin")) return { 0.30f, 1.0f, 0.0f };
-	if (containsWord(n, "grille")) return { 0.50f, 1.0f, 0.0f };
-	if (containsWord(n, "trim"))   return { 0.60f, 0.0f, 0.0f };
+	//									rough  metal  coat   sss   sheen  sTint  specTint
+	if (containsWord(n, "alumin")) return { 0.30f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+	if (containsWord(n, "grille")) return { 0.50f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+	if (containsWord(n, "trim"))   return { 0.60f, 0.0f, 0.0f, 0.0f, 0.3f, 0.5f, 0.0f };
 	if (containsWord(n, "tire") || containsWord(n, "tyre") || containsWord(n, "rubber"))
-		return { 0.90f, 0.0f, 0.0f };
-	if (containsWord(n, "glass"))  return { 0.05f, 0.0f, 0.0f };
-	return { 0.35f, 0.0f, 1.0f }; 
+		return { 0.90f, 0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f };   // rubber gets sheen
+	if (containsWord(n, "glass"))  return { 0.05f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+	return { 0.35f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.3f };       // paint: tinted highlight
 }
 
 void Car::draw(Shader& shader, Camera& camera)
 {
 	shader.Activate();
+
+	glUniformMatrix4fv(glGetUniformLocation(shader.id, "camMatrix"), 1, GL_FALSE, glm::value_ptr(camera.cameraMatrix));
 
 	glm::mat4 model = glm::translate(glm::mat4(1.0f), m_position);
 	model = glm::rotate(model, glm::radians(m_rotation.x), glm::vec3(1, 0, 0));
@@ -133,6 +139,10 @@ void Car::draw(Shader& shader, Camera& camera)
 		glUniform1f(glGetUniformLocation(shader.id, "roughness"), s.roughness);
 		glUniform1f(glGetUniformLocation(shader.id, "metallic"), s.metallic);
 		glUniform1f(glGetUniformLocation(shader.id, "clearcoat"), s.clearcoat);
+		glUniform1f(glGetUniformLocation(shader.id, "subsurface"), 0.0f);
+		glUniform1f(glGetUniformLocation(shader.id, "sheen"), 0.0f);
+		glUniform1f(glGetUniformLocation(shader.id, "sheenTint"), 0.0f);
+		glUniform1f(glGetUniformLocation(shader.id, "specularTint"), 0.0f);
 
 
 		m_model.drawPart(i);

@@ -13,6 +13,7 @@
 #include "shader.h"
 #include "texture.h"
 #include "shadow_map.h" 
+#include "ibl.h"
 
 #include "camera.h"
 #include "table.h"
@@ -23,6 +24,9 @@
 #include "light.h"
 #include "garage.h"
 #include "cardboard_box.h"
+#include "toolChest.h"
+#include "mirror.h"
+#include "garageWorkbench.h"
 
 #include "performance_monitor.h"
 #include "performance_data.h"
@@ -172,6 +176,8 @@ int main()
 
 	glfwMakeContextCurrent(window);
 
+	glfwSwapInterval(0);
+
 	gladLoadGL();
 	glViewport(0, 0, width, height);
 
@@ -198,19 +204,20 @@ int main()
 	else
 		std::cout << "GPU monitoring connected to: " << gpuUtil.GetGPUName() << std::endl;
 
+	// Editable Variables
+	float ambientStrength = 0.05f;
 
 	// Shader Initialisation
-	Shader defaultShader("default.vert", "default.frag");
 	Shader blinnPhongShader("default.vert", "Blinn_Phong.frag");
 	Shader disneyShader("default.vert", "Disney_Principled.frag");
 	Shader cookTorranceShader("default.vert", "Cook_Torrance.frag");
-	Shader shadowDepthShader("shadow_depth.vert","shadow_depth.frag");
+	Shader shadowDepthShader("shadow_depth.vert", "shadow_depth.frag");
+	Shader sceneCaptureShader("default.vert", "scene.frag");
 
 	ShadowMap shadowMap;
 
 	Shader* shaderPrograms[] =
 	{
-		&defaultShader,
 		&blinnPhongShader,
 		&disneyShader,
 		&cookTorranceShader
@@ -218,7 +225,6 @@ int main()
 
 	const char* shaderNames[] =
 	{
-		"Default",
 		"Blinn-Phong",
 		"Disney Principled",
 		"Cook-Torrance"
@@ -226,104 +232,87 @@ int main()
 
 	int activeShader = -1;
 
+	// Sun settings
 	float sunHeight = performanceMonitor.GetLightHeight();
 
-	glm::vec3 sunDirection(0.0f, sunHeight, -0.5f);    // points TOWARDS the sun
-	glm::vec3 sunRadiance(3.0f, 2.8f, 2.5f);
-	glm::vec3 ambientLight(0.15f, 0.15f, 0.18f);
+	// Virtual sun position, outside the garage
+	glm::vec3 sunPosition(0.0f, sunHeight, 7.5f);
 
-	// Shader for light cube
-	Light light(glm::vec3(0.0f, sunHeight, -0.5f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
+	// Point inside the garage that the sunlight travels towards
+	glm::vec3 sunTarget(0.0f, 0.5f, 0.0f);
+
+	// Direction in which sunlight travels
+	glm::vec3 lightDirection = glm::normalize(sunTarget - sunPosition);
+
+	glm::vec3 ambientLight(ambientStrength);
+
+	Light light(sunPosition, glm::vec4(1.0f));
+
+	// Directional shadow projection
+	const float shadowNearPlane = 0.1f;
+	const float shadowFarPlane = 30.0f;
+
+	// Orthographic projection covers the garage scene
+	glm::mat4 shadowProjection = glm::ortho(
+		-6.0f, 6.0f,
+		-6.0f, 6.0f,
+		shadowNearPlane,
+		shadowFarPlane
+	);
+
+	glm::mat4 lightSpaceMatrix(1.0f);
 
 	auto setFrameUniforms = [&](Shader& s)
-		{
-			s.Activate();
+	{
+		s.Activate();
 
-			light.applyTo(s);
+		light.applyTo(s);
 
-			auto loc = [&](const char* n)
-				{
-					return glGetUniformLocation(s.id, n);
-				};
+		glUniform3fv(glGetUniformLocation(s.id, "lightDirection"), 1, glm::value_ptr(lightDirection));
 
-			glUniform1f(loc("lightIntensity"), 2.0f);
-
-			glUniform3f(
-				loc("ambientColor"),
-				ambientLight.x,
-				ambientLight.y,
-				ambientLight.z
-			);
-
-			glUniform1f(loc("exposure"), 1.0f);
-			glUniform1i(loc("shadowCubemap"), 5);
-			glUniform1f(loc("farPlane"), 25.0f);
-			glUniform1i(loc("useTexture"), 1);
-			glUniform3f(loc("baseColor"), 0.8f, 0.8f, 0.8f);
-			glUniform1f(loc("specStrength"), 0.5f);
-			glUniform1f(loc("specular"), 0.5f);
-
-			glUniform1f(loc("roughness"), 0.8f);
-			glUniform1f(loc("metallic"), 0.0f);
-			glUniform1f(loc("clearcoat"), 0.0f);
-			glUniform1f(loc("clearcoatGloss"), 1.0f);
-			glUniform1i(loc("blinnNormalised"), 1);
-			glUniform1i(loc("envMap"), 6);
-			glUniform1f(loc("envStrength"),
-				glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS ? 0.0f : 1.0f);
-		};
-
-	const float nearPlane = 0.1f;
-	const float farPlane = 25.0f;
-
-	glm::mat4 shadowProjection = glm::perspective(
-		glm::radians(90.0f),
-		1.0f,
-		nearPlane,
-		farPlane
-	);
-	glm::mat4 shadowTransforms[6];
-	auto updateShadowMatrices = [&](const glm::vec3& lightPos)
-		{
-			glm::vec3 directions[6] =
+		auto loc = [&](const char* n)
 			{
-				glm::vec3(1.0f,  0.0f,  0.0f),
-				glm::vec3(-1.0f,  0.0f,  0.0f),
-				glm::vec3(0.0f,  1.0f,  0.0f),
-				glm::vec3(0.0f, -1.0f,  0.0f),
-				glm::vec3(0.0f,  0.0f,  1.0f),
-				glm::vec3(0.0f,  0.0f, -1.0f)
+				return glGetUniformLocation(s.id, n);
 			};
 
-			glm::vec3 ups[6] =
-			{
-				glm::vec3(0.0f, -1.0f,  0.0f),
-				glm::vec3(0.0f, -1.0f,  0.0f),
-				glm::vec3(0.0f,  0.0f,  1.0f),
-				glm::vec3(0.0f,  0.0f, -1.0f),
-				glm::vec3(0.0f, -1.0f,  0.0f),
-				glm::vec3(0.0f, -1.0f,  0.0f)
-			};
+		glUniform1f(loc("lightIntensity"), 2.0f);
+		glUniformMatrix4fv(glGetUniformLocation(s.id, "lightSpaceMatrix"), 1, GL_FALSE,	glm::value_ptr(lightSpaceMatrix));
 
-			for (int i = 0; i < 6; i++)
-			{
-				glm::mat4 view = glm::lookAt(
-					lightPos,
-					lightPos + directions[i],
-					ups[i]
-				);
+		glUniform1i(glGetUniformLocation(s.id, "shadowMap"),5);
 
-				shadowTransforms[i] =
-					shadowProjection * view;
-			}
-		};
+		glUniform3f(loc("ambientColor"), ambientLight.x, ambientLight.y, ambientLight.z);
+
+		glUniform1i(loc("hasDiffuseTexture"), 1);
+
+		glUniform1f(loc("exposure"), 1.0f);
+		glUniform1i(loc("useTexture"), 1);
+		glUniform3f(loc("baseColor"), 0.8f, 0.8f, 0.8f);
+		glUniform1f(loc("specStrength"), 0.5f);
+		glUniform1f(loc("specular"), 0.5f);
+
+		glUniform1f(loc("roughness"), 0.8f);
+		glUniform1f(loc("metallic"), 0.0f);
+		glUniform1f(loc("clearcoat"), 0.0f);
+		glUniform1f(loc("clearcoatGloss"), 1.0f);
+		glUniform1i(loc("blinnNormalised"), 1);
+		glUniform1i(loc("linearOutput"), 0);
+
+	};
 
 	Table table("resource/models/table.obj", "resource/png/WoodSeemles.jpg", "resource/png/WoodSeemles.jpg");
 
 	// Creates camera object
-	Camera camera(width, height, glm::vec3(0.04f,1.0f,-2.7f));
+	Camera camera(width, height, 
+		glm::vec3(0.104777f, 1.2463f, 5.43243f),
+		glm::vec3(0.0108687f, -0.0840173f, -0.996388f));
 
-	//Skybox skybox("resource/hdr/autumn_sky.hdr");
+	Skybox skybox("resource/hdr/autumn_sky.hdr");
+
+	IBL ibl;
+	ibl.buildSky(skybox.getCubemap());
+	int iblMode = 2, activeMode = -1;
+	float probeHeight = -1000.0f;
+	const char* iblNames[] = { "IBL off", "Sky IBL", "Probe IBL" };
 
 	Floor floor("resource/png/garage_floor_arm_2k.png",
 		"resource/png/garage_floor_diff_2k.png",
@@ -332,9 +321,9 @@ int main()
 
 
 	Garage garage(
-	{	"resource/png/red_brick_03_diff_2k.png", "resource/png/red_brick_03_arm_2k.png", "resource/png/red_brick_03_nor_gl_2k.png"},
+	{ "resource/png/red_brick_03_diff_2k.png", "resource/png/red_brick_03_arm_2k.png", "resource/png/red_brick_03_nor_gl_2k.png"},
 	{ "resource/png/grey_plaster_02_diff_2k.png", "resource/png/grey_plaster_02_arm_2k.png", "resource/png/grey_plaster_02_nor_gl_2k.png"},
-	{ "resource/png/wooden_garage_door_diff_2k.png", "resource/png/wooden_garage_door_arm_2k.png", "resource/png/wooden_garage_door_nor_gl_2k.png"	}
+	{ "resource/png/wooden_garage_door_diff_2k.png", "resource/png/wooden_garage_door_arm_2k.png", "resource/png/wooden_garage_door_nor_gl_2k.png"}
 	);
 
 
@@ -343,7 +332,7 @@ int main()
 		"resource/png/r8_Aluminum.jpg", 
 		"resource/png/r8_grille.jpg", 
 		"resource/png/r8_trim.jpg",
-		glm::vec3(-0.5f, 0.0f, -0.6f));
+		glm::vec3(-1.0f, 0.0f, -0.5f));
 
 	Shelf shelf("resource/models/shelf.obj", 
 		"resource/png/shelf_wood.jpg", 
@@ -352,6 +341,24 @@ int main()
 	CardboardBox cbb("resource/models/CardboardBoxClosed.obj", 
 		"resource/png/CardboardBoxClosedAlbedo.png", 
 		"resource/png/CardboardBoxClosedRough.png");
+
+	ToolChest toolChest("resource/models/rolling-tool-chest.obj",
+		"resource/mtl/rolling-tool-chest.mtl",
+		glm::vec3(1.0f, 0.0f, -2.5f)
+	);
+
+	Mirror mirror("resource/models/round-wall-mirror.obj",
+		"resource/mtl/round-wall-mirror.mtl",
+		glm::vec3(1.8f, 1.25f, -2.25f)
+	);
+
+	GarageWorkbench garageWB("resource/models/garage-workbench.obj",
+		"resource/mtl/garage-workbench.mtl",
+		"resource/png/garage-workbench-peg.jpg",
+		"resource/png/garage-workbench-top.jpg",
+		"resource/png/garage-workbench-top_normal.jpg",
+		glm::vec3(1.9f, 0.0f, -0.25f)
+	);
 
 	// Debug for Version
 	std::cout << glGetString(GL_VERSION) << std::endl;
@@ -381,7 +388,6 @@ int main()
 		// Clean the back buffer and depth buffer
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-
 		// Handles camera inputs
 		camera.Inputs(window);
 
@@ -391,69 +397,69 @@ int main()
 		const int selected = performanceMonitor.GetSelectedShaderIndex();
 		Shader& shaderProgram = *shaderPrograms[selected];
 
-		if (selected != activeShader)
+		for (int k = 0; k < 3; k++)
+			if (glfwGetKey(window, GLFW_KEY_1 + k) == GLFW_PRESS) 
+				iblMode = k;
+
+		const bool shaderChanged = selected != activeShader;
+
+		if (shaderChanged || iblMode != activeMode)
 		{
 			activeShader = selected;
-			performanceData.SetLightingModel(shaderNames[selected]);   // CSV label follows the shader
-			std::cout << "Lighting model: " << shaderNames[selected] << std::endl;
+			activeMode = iblMode;
+			std::string label = std::string(shaderNames[selected]) + " | " + iblNames[iblMode];
+			performanceData.SetLightingModel(label);
+			std::cout << label << std::endl;
 		}
 
-		// Get sunlight height from Performance Monitor
-		float sunHeight = performanceMonitor.GetLightHeight();
+		// Update virtual sun position
+		sunHeight = performanceMonitor.GetLightHeight();
 
-		light.setPosition(glm::vec3(
-			0.0f,
-			performanceMonitor.GetLightHeight(),
-			5.0f
-		));
+		sunPosition = glm::vec3(0.0f, sunHeight, 7.5f);
+
+		// Update sunlight direction towards the garage
+		lightDirection = glm::normalize(sunTarget - sunPosition);
+
+		// Update Light object for temporary compatibility
+		light.setPosition(sunPosition);
+
 		// Save the normal camera matrix
 		glm::mat4 originalCameraMatrix = camera.cameraMatrix;
 
-		// Get the current light position
-		glm::vec3 lightPos = light.position();
+		// Calculate directional light-space matrix
+		glm::mat4 lightView = glm::lookAt(
+			sunPosition,
+			sunTarget,
+			glm::vec3(0.0f, 1.0f, 0.0f)
+		);
 
-		// Update the six shadow matrices
-		updateShadowMatrices(lightPos);
+		lightSpaceMatrix = shadowProjection * lightView;
 
-		// Activate shadow shader
+		// Activate shadow depth shader
 		shadowDepthShader.Activate();
 
-		glUniform3f(
-			glGetUniformLocation(shadowDepthShader.id, "lightPos"),
-			lightPos.x,
-			lightPos.y,
-			lightPos.z
-		);
+		// Render into the directional shadow map
+		shadowMap.BindForWriting();
 
-		glUniform1f(
-			glGetUniformLocation(shadowDepthShader.id, "farPlane"),
-			farPlane
-		);
-
-		// Render shadow cubemap
 		glViewport(
-			0, 0,
+			0,
+			0,
 			ShadowMap::SHADOW_WIDTH,
 			ShadowMap::SHADOW_HEIGHT
 		);
 
-		for (int i = 0; i < 6; i++)
-		{
-			shadowMap.BindFace(i);
+		glClear(GL_DEPTH_BUFFER_BIT);
 
-			glClear(GL_DEPTH_BUFFER_BIT);
+		// Use the sun's camera matrix
+		camera.cameraMatrix = lightSpaceMatrix;
 
-			// Temporarily use the light's camera matrix
-			camera.cameraMatrix = shadowTransforms[i];
-
-			// Render all scene geometry
-			garage.draw(shadowDepthShader, camera);
-			floor.draw(shadowDepthShader, camera);
-			table.draw(shadowDepthShader, camera);
-			car.draw(shadowDepthShader, camera);
-			shelf.draw(shadowDepthShader, camera);
-			cbb.draw(shadowDepthShader, camera);
-		}
+		// Render scene geometry from the sun's perspective
+		garage.draw(shadowDepthShader, camera);
+		floor.draw(shadowDepthShader, camera);
+		car.draw(shadowDepthShader, camera);
+		toolChest.draw(shadowDepthShader, camera);
+		mirror.draw(shadowDepthShader, camera);
+		garageWB.draw(shadowDepthShader, camera);
 
 		// Restore normal framebuffer and camera
 		shadowMap.Unbind();
@@ -462,27 +468,65 @@ int main()
 
 		glViewport(0, 0, width, height);
 
-		// Bind cubemap for the normal rendering pass
+		// Bind directional shadow map for normal rendering
 		shadowMap.BindForReading(5);
 
-		setFrameUniforms(shaderProgram);
-		
+		if (std::abs(sunPosition.y - probeHeight) > 0.25f)
+		{
+			probeHeight = sunPosition.y;
 
-		light.draw(camera);
+			const glm::vec3 savedPos = camera.Position;
+			const glm::vec3 probePos(0.3f, 1.1f, 0.3f);
+
+			camera.Position = probePos;
+
+			ibl.buildProbe(probePos,
+				[&](const glm::mat4& view, const glm::mat4& proj)
+				{
+					camera.cameraMatrix = proj * view;
+
+					// Capture the skybox in linear HDR.
+					skybox.draw(view, proj, true);
+
+					setFrameUniforms(sceneCaptureShader);
+
+					// Draw using the same neutral shader every time.
+					garage.draw(sceneCaptureShader, camera);
+					floor.draw(sceneCaptureShader, camera);
+					car.draw(sceneCaptureShader, camera);
+					toolChest.draw(sceneCaptureShader, camera);
+					garageWB.draw(sceneCaptureShader, camera);
+				}
+			);
+
+			camera.Position = savedPos;
+			camera.cameraMatrix = originalCameraMatrix;
+		}
+
+
+		setFrameUniforms(shaderProgram);    
+
+		ibl.bind( shaderProgram, iblMode, selected == 0);
 		
-		//skybox.draw(camera.view, camera.projection);
+		skybox.draw(camera.view, camera.projection, true);
+		
+		light.draw(camera);
+
+		//glActiveTexture(GL_TEXTURE6);
+		//glBindTexture(GL_TEXTURE_CUBE_MAP, skybox.getCubemap());
+		//glActiveTexture(GL_TEXTURE0);
 
 		garage.draw(shaderProgram, camera);
 
 		floor.draw(shaderProgram, camera);
 		
 		car.draw(shaderProgram, camera);
-		
-		//table.draw(shaderProgram, camera);
 
-		//shelf.draw(shaderProgram, camera);
-		
-		//cbb.draw(shaderProgram, camera);
+		toolChest.draw(shaderProgram, camera);
+
+		mirror.draw(shaderProgram, camera);
+
+		garageWB.draw(shaderProgram, camera);
 
 		// Debug Code
 		if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
@@ -496,9 +540,11 @@ int main()
 
 		gpuUtil.Update();
 
-		performanceData.RecordFrame(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
+		const double fps = fpsCounter.GetFPS();
+		const double frameMs = fps > 0.0 ? 1000.0 / fps : 0.0;
 
-		performanceMonitor.Render(fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
+		performanceData.RecordFrame(fps, frameMs, gpuUtil);//fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
+		performanceMonitor.Render(fps, frameMs, gpuUtil);//fpsCounter.GetFPS(), frameTimer.GetFrameTime(), gpuUtil);
 
 		// Display the main scene
 		glfwSwapBuffers(window);
@@ -511,6 +557,7 @@ int main()
 	//shaderProgram.~Shader();
 	//lightShader.~Shader();
 	performanceMonitor.Shutdown();
+	shadowMap.~ShadowMap();
 	glfwDestroyWindow(window);
 	glfwTerminate();
 	return 0;

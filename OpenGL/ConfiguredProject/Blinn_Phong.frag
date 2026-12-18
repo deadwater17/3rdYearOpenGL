@@ -1,4 +1,6 @@
 #version 450 core
+#include "ibl.glsl"
+
 out vec4 FragColor;
 
 in vec3 crntPos;
@@ -11,8 +13,8 @@ uniform sampler2D specular0;
 
 uniform vec3  camPos;
 
-// Point light
-uniform vec3  lightPos;
+// Directional light
+uniform vec3 lightDirection;
 uniform vec4  lightColor;
 uniform float lightIntensity;
 
@@ -29,48 +31,67 @@ uniform float specStrength;
 uniform int  untextured;
 uniform vec3 materialColor;
 
-uniform samplerCube shadowCubemap;
-uniform float farPlane;
-
-uniform samplerCube envMap;
-uniform float envStrength;
-
-vec3 envReflection(vec3 N, vec3 V, vec3 F0, float rough)
-{
-    float lod = rough * float(textureQueryLevels(envMap) - 1); // rougher = blurrier
-    vec3 env = textureLod(envMap, reflect(-V, N), lod).rgb;
-    float NdotV = max(dot(N, V), 0.0);
-    vec3 F = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
-    return env * F * envStrength;
-}
-
-float shadowFactor(vec3 worldPos, vec3 normal)
-{
-    vec3 fragToLight = worldPos - lightPos;
-
-    // Distance from light to current fragment
-    float currentDepth = length(fragToLight);
-
-    // Distance stored in depth cubemap
-    float closestDepth =
-        texture(shadowCubemap, fragToLight).r * farPlane;
-
-    // Reduce shadow acne
-    vec3 lightDir = normalize(lightPos - worldPos);
-
-    float bias = max(
-        0.05 * (1.0 - max(dot(normalize(normal), lightDir), 0.0)),
-        0.005
-    );
-
-    // 1 = blocked, 0 = illuminated
-    return currentDepth - bias > closestDepth
-        ? 1.0
-        : 0.0;
-}
+uniform float environmentDiffuseStrength;
+uniform float environmentReflectionStrength;
 
 const float PI = 3.14159265359;
 uniform bool blinnNormalised;
+
+uniform sampler2D shadowMap;
+uniform mat4 lightSpaceMatrix;
+
+float shadowFactor(vec3 worldPos, vec3 normal)
+{
+    vec4 lightSpacePos =
+        lightSpaceMatrix * vec4(worldPos, 1.0);
+
+    vec3 projCoords =
+        lightSpacePos.xyz / lightSpacePos.w;
+
+    // Convert from NDC [-1, 1] to texture coordinates [0, 1].
+    projCoords = projCoords * 0.5 + 0.5;
+
+    // Outside the light's projection: no shadow.
+    if (projCoords.z < 0.0 || projCoords.z > 1.0 ||
+        projCoords.x < 0.0 || projCoords.x > 1.0 ||
+        projCoords.y < 0.0 || projCoords.y > 1.0)
+    {
+        return 0.0;
+    }
+
+    vec3 N = normalize(normal);
+    vec3 L = normalize(-lightDirection);
+
+    float NdotL = max(dot(N, L), 0.0);
+
+    float bias = max(
+        0.0005 * (1.0 - NdotL),
+        0.00005
+    );
+
+    vec2 texelSize =
+        1.0 / vec2(textureSize(shadowMap, 0));
+
+    float shadow = 0.0;
+
+    for (int x = -1; x <= 1; x++)
+    {
+        for (int y = -1; y <= 1; y++)
+        {
+            float closestDepth = texture(
+                shadowMap,
+                projCoords.xy + vec2(x, y) * texelSize
+            ).r;
+
+            shadow +=
+                (projCoords.z - bias > closestDepth)
+                ? 1.0
+                : 0.0;
+        }
+    }
+
+    return shadow / 9.0;
+}
 
 vec3 shade(vec3 N, vec3 V, vec3 L, vec3 radiance, vec3 albedo, float ks, float shininess)
 {
@@ -105,7 +126,8 @@ void main()
 
     float alpha = max(roughness * roughness, 0.001);
 
-    float shininess = clamp(
+    float shininess = clamp
+    (
         2.0 / (alpha * alpha) - 2.0,
         1.0,
         2048.0
@@ -115,28 +137,23 @@ void main()
     vec3 V = normalize(camPos - crntPos);
 
     vec3 Lo = ambientColor * albedo;
+    if (iblMode != 0)
+    {
+            Lo = iblDiffuse(N) * albedo * environmentDiffuseStrength + 
+            iblSpecular(crntPos, reflect(-V, N), roughness) * ks * environmentReflectionStrength;
+    }
 
-    vec3 toLight = lightPos - crntPos;
+       // Directional sunlight
+    vec3 L = normalize(-lightDirection);
 
-    float d2 = max(dot(toLight, toLight), 0.01);
+    // Constant sunlight radiance
+    vec3 radiance = lightColor.rgb * lightIntensity;
 
-    vec3 L = normalize(toLight);
-
-    vec3 radiance =
-        lightColor.rgb * lightIntensity / d2;
-
+    // Direct lighting
     float shadow = shadowFactor(crntPos, N);
 
-    float visibility = 1.0 - shadow;
+    Lo += shade(N, V, L, radiance, albedo, ks, shininess) * (1.0 - shadow);
 
-    Lo += shade(N, V, L, radiance, albedo, ks, shininess) * visibility;
-
-    Lo += envReflection(N, V, vec3(0.04), roughness);
-
-    vec3 c = vec3(1.0) - exp(-Lo * exposure);
-
-    c = pow(c, vec3(1.0 / 2.2));
-
-    FragColor = vec4(c, 1.0);
+    FragColor = finalColour(Lo, exposure);
 }
 

@@ -13,38 +13,46 @@ std::string get_file_contents(const char* filename)
 		in.close();
 		return(contents);
 	}
+	std::cout << "Could not open file: " << filename << std::endl;
 	throw(errno);
 }
 
-Shader::Shader(const char* vertexPath, const char* fragmentPath)
+// Pastes the named file in place of each #include "file" line
+static std::string expandIncludes(std::string src)
+{
+	const std::string tag = "#include \"";
+	size_t at;
+	while ((at = src.find(tag)) != std::string::npos)
+	{
+		size_t start = at + tag.size();
+		size_t end = src.find('"', start);
+		std::string file = src.substr(start, end - start);
+		src.replace(at, end + 1 - at, get_file_contents(file.c_str()));
+	}
+	return src;
+}
 
+Shader::Shader(const char* vertexPath, const char* fragmentPath)
 {
 	std::string vertexCode = get_file_contents(vertexPath);
-	std::string fragmentCode = get_file_contents(fragmentPath);
+	std::string fragmentCode = expandIncludes(get_file_contents(fragmentPath));
 
 	const char* vertexSource = vertexCode.c_str();
 	const char* fragmentSource = fragmentCode.c_str();
 
-	// Vertex Shader
 	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
 	glShaderSource(vertexShader, 1, &vertexSource, NULL);
 	glCompileShader(vertexShader);
 	compileError(vertexShader, "Vertex");
 
-	// Fragment Shader
 	GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 	glShaderSource(fragmentShader, 1, &fragmentSource, NULL);
 	glCompileShader(fragmentShader);
 	compileError(fragmentShader, "Fragment");
 
-	// Initialise shader program
 	id = glCreateProgram();
-
-	// attach both vertex and fragment shader into ShaderProgram
 	glAttachShader(id, vertexShader);
 	glAttachShader(id, fragmentShader);
-
-	// link shaders into shaderprogram
 	glLinkProgram(id);
 	compileError(id, "Program");
 
@@ -67,7 +75,6 @@ void Shader::compileError(unsigned int shader, const char* type)
 	GLint hasCompiled;
 	char infoLog[1024];
 
-	//if (type != "PROGRAM")
 	if (strcmp(type, "Program") != 0)
 	{
 		glGetShaderiv(shader, GL_COMPILE_STATUS, &hasCompiled);

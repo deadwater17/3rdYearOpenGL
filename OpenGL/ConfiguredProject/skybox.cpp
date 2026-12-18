@@ -62,8 +62,7 @@ Skybox::~Skybox()
 
 GLuint Skybox::LoadHDR(const std::string& path)
 {
-	// Equirectangular maps need the flip so v = 0 is the bottom, matching the shader
-	stbi_set_flip_vertically_on_load(true);
+	stbi_set_flip_vertically_on_load(false);
 
 	int w, h, ch;
 	float* data = stbi_loadf(path.c_str(), &w, &h, &ch, 3);   // float RGB
@@ -151,12 +150,17 @@ GLuint Skybox::ConvertToCubemap(GLuint equirectTexture, int size)
 	glViewport(prevViewport[0], prevViewport[1], prevViewport[2], prevViewport[3]);
 	if (depthWasOn) glEnable(GL_DEPTH_TEST);
 	glBindTexture(GL_TEXTURE_2D, 0);
+
+	glBindTexture(GL_TEXTURE_CUBE_MAP, cube);
+	glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	glGenerateMipmap(GL_TEXTURE_CUBE_MAP);
+
 	glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
 
 	return cube;
 }
 
-void Skybox::draw(const glm::mat4& view, const glm::mat4& projection)
+void Skybox::draw(const glm::mat4& view, const glm::mat4& projection, bool linear)
 {
 	glDepthMask(GL_FALSE);
 
@@ -165,6 +169,7 @@ void Skybox::draw(const glm::mat4& view, const glm::mat4& projection)
 	glUniformMatrix4fv(glGetUniformLocation(shader.id, "view"), 1, GL_FALSE, glm::value_ptr(skyView));
 	glUniformMatrix4fv(glGetUniformLocation(shader.id, "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 	glUniform1f(glGetUniformLocation(shader.id, "exposure"), exposure);
+	glUniform1i(glGetUniformLocation(shader.id, "linearOutput"), linear);   // new line
 
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_CUBE_MAP, cubemap);

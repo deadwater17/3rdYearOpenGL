@@ -23,15 +23,15 @@ public:
     unsigned int GetMemoryUtilisation() const;
 
 private:
-    void* m_library;
-    void* m_device;
+    void* m_library = nullptr;
+    void* m_device = nullptr;
 
-    void* m_nvmlInit;
-    void* m_nvmlShutdown;
-    void* m_nvmlDeviceGetCount;
-    void* m_nvmlDeviceGetHandleByIndex;
-    void* m_nvmlDeviceGetName;
-    void* m_nvmlDeviceGetUtilizationRates;
+    void* m_nvmlInit = nullptr;
+    void* m_nvmlShutdown = nullptr;
+    void* m_nvmlDeviceGetCount = nullptr;
+    void* m_nvmlDeviceGetHandleByIndex = nullptr;
+    void* m_nvmlDeviceGetName = nullptr;
+    void* m_nvmlDeviceGetUtilizationRates = nullptr;
 
     bool m_nvmlInitialised = false;
     bool m_available = false;

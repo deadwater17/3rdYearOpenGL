@@ -25,4 +25,7 @@ public:
 private:
 	glm::vec3 m_position;
 	std::shared_ptr<Mesh> m_mesh;
+
+	float envDiffStrength = 1.0f;
+	float envReflStrength = 0.0f;
 };

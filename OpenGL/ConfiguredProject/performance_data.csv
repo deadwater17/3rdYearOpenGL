@@ -1,38 +1,37 @@
 Timestamp (s),Lighting Model,FPS,Frame Time (ms),GPU Utilisation (%),GPU Memory Utilisation (%)
-1.013,Default,65.449,2.118,26,2
-2.013,Default,59.969,1.773,4,1
-3.013,Default,63.716,2.000,3,2
-4.029,Blinn-Phong,59.952,2.045,6,3
-5.046,Blinn-Phong,60.089,2.074,6,3
-6.062,Blinn-Phong,59.951,1.851,5,3
-7.063,Blinn-Phong,59.941,1.913,6,3
-8.079,Disney Principled,60.180,2.047,6,3
-9.079,Disney Principled,59.813,2.024,6,3
-10.096,Disney Principled,60.109,1.972,6,3
-11.096,Disney Principled,60.047,2.042,6,3
-12.096,Disney Principled,59.947,2.083,6,3
-13.113,Disney Principled,59.859,1.919,6,3
-14.130,Disney Principled,59.876,2.025,6,3
-15.146,Disney Principled,60.028,2.105,6,3
-16.163,Disney Principled,60.090,2.074,6,3
-17.179,Disney Principled,59.970,1.933,6,3
-18.180,Disney Principled,59.996,2.204,6,3
-19.196,Disney Principled,59.918,1.829,6,3
-20.196,Disney Principled,60.076,2.265,6,3
-21.213,Disney Principled,60.032,2.056,6,3
-22.213,Disney Principled,60.106,2.041,5,3
-23.230,Disney Principled,60.064,1.885,5,3
-24.230,Disney Principled,60.174,2.708,6,3
-25.246,Disney Principled,59.850,1.945,16,27
-26.262,Cook-Torrance,59.418,1.814,6,3
-27.279,Cook-Torrance,60.030,1.713,5,3
-28.281,Cook-Torrance,59.933,3.174,6,3
-29.296,Blinn-Phong,60.002,1.677,5,3
-30.313,Blinn-Phong,59.986,1.815,6,3
-31.329,Blinn-Phong,60.004,1.696,6,3
-32.346,Blinn-Phong,59.873,1.669,5,3
-33.346,Blinn-Phong,59.858,1.817,6,3
-34.362,Blinn-Phong,59.955,1.671,5,3
-35.363,Blinn-Phong,59.960,1.981,6,3
-36.363,Blinn-Phong,59.944,1.990,5,3
-37.380,Blinn-Phong,59.992,2.717,5,3
+1.000,Blinn-Phong | Probe IBL,891.764,1.121,21,1
+2.000,Blinn-Phong | Probe IBL,890.437,1.123,21,1
+3.001,Blinn-Phong | Probe IBL,886.658,1.128,21,1
+4.304,Blinn-Phong | Probe IBL,127.453,7.846,18,1
+5.305,Disney Principled | Probe IBL,799.411,1.251,20,2
+6.305,Disney Principled | Probe IBL,837.940,1.193,23,2
+7.306,Cook-Torrance | Probe IBL,745.224,1.342,21,2
+8.306,Disney Principled | Probe IBL,835.970,1.196,20,2
+9.307,Disney Principled | Probe IBL,472.918,2.115,17,2
+10.308,Disney Principled | Probe IBL,776.344,1.288,19,2
+11.309,Disney Principled | Probe IBL,842.463,1.187,24,2
+12.310,Cook-Torrance | Probe IBL,837.975,1.193,22,2
+13.311,Blinn-Phong | Probe IBL,763.640,1.310,21,2
+14.312,Disney Principled | Probe IBL,867.091,1.153,23,2
+15.312,Disney Principled | Probe IBL,760.369,1.315,24,2
+16.313,Disney Principled | Probe IBL,875.830,1.142,23,2
+17.314,Disney Principled | Probe IBL,857.396,1.166,24,2
+18.315,Disney Principled | Probe IBL,794.297,1.259,20,2
+19.315,Disney Principled | Probe IBL,822.020,1.217,24,2
+20.316,Disney Principled | Probe IBL,841.567,1.188,21,2
+21.316,Disney Principled | Probe IBL,802.745,1.246,21,2
+22.317,Disney Principled | Probe IBL,868.803,1.151,21,2
+23.318,Disney Principled | Probe IBL,845.609,1.183,17,2
+24.318,Disney Principled | Probe IBL,667.568,1.498,23,2
+25.318,Disney Principled | Probe IBL,717.278,1.394,23,3
+26.319,Disney Principled | Probe IBL,657.580,1.521,17,2
+27.321,Disney Principled | Probe IBL,640.126,1.562,17,2
+28.321,Disney Principled | Probe IBL,857.048,1.167,20,2
+29.321,Disney Principled | Probe IBL,813.709,1.229,17,2
+30.322,Disney Principled | Probe IBL,721.195,1.387,20,2
+31.322,Disney Principled | Probe IBL,748.806,1.335,23,2
+32.322,Disney Principled | Probe IBL,889.285,1.124,17,2
+33.324,Disney Principled | Probe IBL,826.872,1.209,19,2
+34.324,Disney Principled | Probe IBL,748.926,1.335,23,2
+35.325,Disney Principled | Probe IBL,674.257,1.483,17,2
+36.326,Disney Principled | Probe IBL,805.374,1.242,25,2

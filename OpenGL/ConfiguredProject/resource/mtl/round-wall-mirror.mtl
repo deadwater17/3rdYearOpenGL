@@ -1,0 +1,28 @@
+# Materials for round-wall-mirror.obj
+
+newmtl Mirror
+Kd 0.7647 0.8 0.8235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 1
+illum 2
+
+newmtl Brass
+Kd 0.7882 0.6275 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 1
+illum 2
+
+newmtl Backing
+Kd 0.2275 0.2039 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2

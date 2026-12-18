@@ -1,0 +1,55 @@
+# Materials for rolling-tool-chest.obj
+
+newmtl Paint_Red
+Kd 0.7843 0.1255 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Steel
+Kd 0.6588 0.6824 0.7059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.9
+illum 2
+
+newmtl Chrome
+Kd 0.8784 0.8941 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 1
+illum 2
+
+newmtl Rubber
+Kd 0.102 0.102 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Trim_Black
+Kd 0.102 0.1059 0.1137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Grip_Yellow
+Kd 0.949 0.7608 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2

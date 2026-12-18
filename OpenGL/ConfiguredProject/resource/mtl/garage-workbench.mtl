@@ -1,0 +1,133 @@
+# Materials for garage-workbench.obj
+
+newmtl Paint_Grey
+Kd 0.4784 0.502 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Vice_Blue
+Kd 0.1647 0.3529 0.5412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Steel
+Kd 0.6588 0.6824 0.7059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.9
+illum 2
+
+newmtl Steel_Dark
+Kd 0.2275 0.2431 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.7
+illum 2
+
+newmtl Chrome
+Kd 0.8784 0.8941 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 1
+illum 2
+
+newmtl Trim_Black
+Kd 0.102 0.1059 0.1137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Grip_Yellow
+Kd 0.949 0.7608 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Grip_Red
+Kd 0.8471 0.1647 0.1412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Wood_Top
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd garage-workbench-top.jpg
+map_Bump -bm 1 garage-workbench-top_normal.jpg
+
+newmtl Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd garage-workbench-top.jpg
+map_Bump -bm 1 garage-workbench-top_normal.jpg
+
+newmtl Pegboard
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd garage-workbench-peg.jpg
+
+newmtl Bin_Blue
+Kd 0.1647 0.4157 0.8471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Bin_Red
+Kd 0.8471 0.2275 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Lamp
+Kd 1 0.9843 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+Ke 1 0.9569 0.8157
+illum 2

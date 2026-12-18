@@ -53,13 +53,12 @@ void PerformanceMonitor::Render(
     // Shader names
     const char* shaderNames[] =
     {
-        "Default",
         "Blinn-Phong",
         "Disney Principled",
         "Cook-Torrance"
     };
 
-    const int shaderCount = 4;
+    const int shaderCount = 3;
 
     // Performance interface
     ImGui::Begin("Performance Statistics");

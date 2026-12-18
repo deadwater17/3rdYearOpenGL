@@ -18,7 +18,8 @@ public:
     static constexpr float HALF_DEPTH = 3.0f;
     static constexpr float HEIGHT = 2.0f;
     static constexpr float DOOR_HALF_WIDTH = 1.5f;
-    static constexpr float DOOR_HEIGHT = 1.75f;
+    static constexpr float DOOR_HEIGHT = 1.85f;
+    static constexpr float DOOR_THICKNESS = 0.1f;
 
     struct Maps
     {
@@ -43,4 +44,7 @@ private:
     );
 
     std::vector<std::shared_ptr<Mesh>> m_meshes;
+
+    float envDiffStrength = 1.0f;
+    float envReflStrength = 0.0f;
 };

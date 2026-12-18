@@ -2,11 +2,12 @@
 
 
 
-Camera::Camera(int width, int height, glm::vec3 position)
+Camera::Camera(int width, int height, glm::vec3 position, glm::vec3 orientation)
 {
 	Camera::width = width;
 	Camera::height = height;
 	Position = position;
+	Orientation = orientation;
 }
 
 void Camera::updateMatrix(float FOVdeg, float nearPlane, float farPlane)

@@ -27,5 +27,5 @@ private:
 
     int m_selectedShader = 0;
 
-    float m_lightHeight = 0.5f;
+    float m_lightHeight = 0.755f;
 };

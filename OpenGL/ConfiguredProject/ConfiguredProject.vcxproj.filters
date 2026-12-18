@@ -126,6 +126,18 @@
     <ClCompile Include="shadow_map.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="toolChest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="mirror.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ibl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="garageWorkbench.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="default.vert">
@@ -165,6 +177,30 @@
       <Filter>Resource Files\Shaders</Filter>
     </None>
     <None Include="shadow_depth.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="sampling.glsl">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="brdf_lut.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="brdf_lut.vert">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="ibl.glsl">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="irradiance.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="prefilter.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="prefilter_blinn_phong.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="scene.frag">
       <Filter>Resource Files\Shaders</Filter>
     </None>
   </ItemGroup>
@@ -233,6 +269,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="shadow_map.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="toolChest.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mirror.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ibl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="garageWorkbench.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

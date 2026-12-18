@@ -1,4 +1,5 @@
 #version 450 core
+#include "ibl.glsl"
 
 out vec4 FragColor;
 
@@ -11,7 +12,7 @@ uniform sampler2D diffuse0;
 uniform sampler2D specular0;
 
 uniform vec3  camPos;
-uniform vec3  lightPos;
+uniform vec3 lightDirection;
 uniform vec4  lightColor;
 uniform float lightIntensity;
 uniform vec3  ambientColor;
@@ -34,45 +35,76 @@ uniform vec3 materialColor;
 
 const float PI = 3.14159265359;
 
-uniform samplerCube shadowCubemap;
-uniform float farPlane;
+uniform float environmentDiffuseStrength;
+uniform float environmentReflectionStrength;
 
-uniform samplerCube envMap;
-uniform float envStrength;
-
-vec3 envReflection(vec3 N, vec3 V, vec3 F0, float rough)
-{
-    float lod = rough * float(textureQueryLevels(envMap) - 1); // rougher = blurrier
-    vec3 env = textureLod(envMap, reflect(-V, N), lod).rgb;
-    float NdotV = max(dot(N, V), 0.0);
-    vec3 F = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
-    return env * F * envStrength;
-}
+uniform sampler2D shadowMap;
+uniform mat4 lightSpaceMatrix;
 
 float shadowFactor(vec3 worldPos, vec3 normal)
 {
-    vec3 fragToLight = worldPos - lightPos;
+    // Transform world position into light-space
+    vec4 lightSpacePos =
+        lightSpaceMatrix * vec4(worldPos, 1.0);
 
-    // Distance from light to current fragment
-    float currentDepth = length(fragToLight);
+    // Perspective divide
+    vec3 projCoords = lightSpacePos.xyz /
+                      lightSpacePos.w;
 
-    // Distance stored in depth cubemap
+    // Transform from [-1, 1] to [0, 1]
+    projCoords = projCoords * 0.5 + 0.5;
+
+    // Outside the shadow map: no shadow
+    if (projCoords.z > 1.0 ||
+        projCoords.x < 0.0 || projCoords.x > 1.0 ||
+        projCoords.y < 0.0 || projCoords.y > 1.0)
+    {
+        return 0.0;
+    }
+
+    // Depth stored in shadow map
     float closestDepth =
-        texture(shadowCubemap, fragToLight).r * farPlane;
+        texture(shadowMap, projCoords.xy).r;
 
-    // Reduce shadow acne
-    vec3 lightDir = normalize(lightPos - worldPos);
+    float currentDepth = projCoords.z;
+
+    // Slope-dependent bias
+    vec3 N = normalize(normal);
+    vec3 L = normalize(-lightDirection);
 
     float bias = max(
-        0.05 * (1.0 - max(dot(normalize(normal), lightDir), 0.0)),
-        0.005
+        0.0005 * (1.0 - dot(N, L)),
+        0.00005
     );
 
-    // 1 = blocked, 0 = illuminated
-    return currentDepth - bias > closestDepth
-        ? 1.0
-        : 0.0;
+    // Percentage-closer filtering
+    float shadow = 0.0;
+
+    vec2 texelSize = 1.0 /
+        vec2(textureSize(shadowMap, 0));
+
+    for (int x = -1; x <= 1; x++)
+    {
+        for (int y = -1; y <= 1; y++)
+        {
+            float pcfDepth = texture(
+                shadowMap,
+                projCoords.xy +
+                vec2(x, y) * texelSize
+            ).r;
+
+            shadow +=
+                currentDepth - bias > pcfDepth
+                ? 1.0
+                : 0.0;
+        }
+    }
+
+    shadow /= 9.0;
+
+    return shadow;
 }
+
 
 float sqr(float x) { return x * x; }
 
@@ -161,22 +193,45 @@ void main()
 	vec3 F0 = mix(vec3(0.04), Cdlin, metallic);
 	
 	vec3 Lo = ambientColor * (Cdlin * (1.0 - metallic) + F0 * (1.0 - roughness));
+	
+	if (iblMode != 0)
+	{
+		float NdotV = max(dot(N, V), 0.001);
+		vec3 R = reflect(-V, N);
 
-	vec3 toLight = lightPos - crntPos;
+		float lum = dot(Cdlin, vec3(0.3, 0.6, 0.1));
+		vec3 tint = lum > 0.0 ? Cdlin / lum : vec3(1.0);
 
-	float d2 = max(dot(toLight, toLight), 0.01);
+		vec3 Cspec0 = mix(specular * 0.08 * mix(vec3(1.0), tint, specularTint), Cdlin, metallic);
 
-	vec3 radiance = lightColor.rgb * lightIntensity / d2;
+		vec3 sheenTerm = sheen * mix(vec3(1.0), tint, sheenTint) * pow(1.0 - NdotV, 5.0);
 
+		vec2 ab = brdfTerm(NdotV, roughness);
+
+		// Diffuse and sheen environment lighting
+		Lo = iblDiffuse(N) * (Cdlin + sheenTerm) * (1.0 - metallic) * environmentDiffuseStrength;
+
+		// Specular environment reflections
+		Lo += iblSpecular(crntPos, R, roughness) * (Cspec0 * ab.x + ab.y) * environmentReflectionStrength;
+
+		// Clearcoat environment reflections
+		float coatRough = mix(0.3, 0.03, clearcoatGloss);
+		vec2 cab = brdfTerm(NdotV, coatRough);
+
+		Lo += 0.25 * clearcoat * iblSpecular(crntPos, R, coatRough) * (0.04 * cab.x + cab.y) * environmentReflectionStrength;
+	}
+
+	vec3 L = normalize(-lightDirection);
+
+	// Constant sunlight radiance
+	vec3 radiance = lightColor.rgb * lightIntensity;
+
+	// Direct lighting
 	float shadow = shadowFactor(crntPos, N);
 
-	float visibility = 1.0 - shadow;
-
-	Lo += shade( N, V, normalize(toLight), radiance, Cdlin) * visibility;
-
-	Lo += envReflection(N, V, F0, roughness) + 0.25 * clearcoat * envReflection(N, V, vec3(0.04), 0.0);
+	Lo += shade(N, V, L, radiance, Cdlin) * (1.0 - shadow);
 
 	vec3 c = vec3(1.0) - exp(-Lo * exposure);
 	c = pow(c, vec3(1.0 / 2.2));
-	FragColor = vec4(c, 1.0);
+	FragColor = finalColour(Lo, exposure);
 }

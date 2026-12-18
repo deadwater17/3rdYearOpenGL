@@ -143,8 +143,10 @@
     <ClCompile Include="FPS_counter.cpp" />
     <ClCompile Include="frame_timer.cpp" />
     <ClCompile Include="garage.cpp" />
+    <ClCompile Include="garageWorkbench.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="gpu_util.cpp" />
+    <ClCompile Include="ibl.cpp" />
     <ClCompile Include="imgui.cpp" />
     <ClCompile Include="imgui_draw.cpp" />
     <ClCompile Include="imgui_impl_glfw.cpp" />
@@ -159,6 +161,7 @@
     </ClCompile>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Mesh.cpp" />
+    <ClCompile Include="mirror.cpp" />
     <ClCompile Include="performance_data.cpp" />
     <ClCompile Include="performance_monitor.cpp" />
     <ClCompile Include="shader.cpp" />
@@ -168,18 +171,27 @@
     <ClCompile Include="stb.cpp" />
     <ClCompile Include="table.cpp" />
     <ClCompile Include="texture.cpp" />
+    <ClCompile Include="toolChest.cpp" />
     <ClCompile Include="VAO.cpp" />
     <ClCompile Include="VBO.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Blinn_Phong.frag" />
+    <None Include="brdf_lut.frag" />
+    <None Include="brdf_lut.vert" />
     <None Include="Cook_Torrance.frag" />
     <None Include="default.frag" />
     <None Include="default.vert" />
     <None Include="Disney_Principled.frag" />
     <None Include="hdr_to_cube.frag" />
+    <None Include="ibl.glsl" />
+    <None Include="irradiance.frag" />
     <None Include="light.frag" />
     <None Include="light.vert" />
+    <None Include="prefilter.frag" />
+    <None Include="prefilter_blinn_phong.frag" />
+    <None Include="sampling.glsl" />
+    <None Include="scene.frag" />
     <None Include="shadow_depth.frag" />
     <None Include="shadow_depth.vert" />
     <None Include="skybox.frag" />
@@ -195,9 +207,12 @@
     <ClInclude Include="frame_timer.h" />
     <ClInclude Include="FPS_counter.h" />
     <ClInclude Include="garage.h" />
+    <ClInclude Include="garageWorkbench.h" />
     <ClInclude Include="gpu_util.h" />
+    <ClInclude Include="ibl.h" />
     <ClInclude Include="imgui.h" />
     <ClInclude Include="Mesh.h" />
+    <ClInclude Include="mirror.h" />
     <ClInclude Include="model.h" />
     <ClInclude Include="performance_data.h" />
     <ClInclude Include="performance_monitor.h" />
@@ -207,6 +222,7 @@
     <ClInclude Include="skybox.h" />
     <ClInclude Include="table.h" />
     <ClInclude Include="texture.h" />
+    <ClInclude Include="toolChest.h" />
     <ClInclude Include="VAO.h" />
     <ClInclude Include="VBO.h" />
   </ItemGroup>
